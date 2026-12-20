@@ -1,6 +1,10 @@
 # Verschoon plugin for Cursor
 
-Connects Cursor to [Verschoon](https://verschoon.nl) through the official Verschoon MCP server at `https://mcp.verschoon.nl/mcp`.
+## What is Verschoon?
+
+Verschoon is a platform that helps manage diaper use, collection and recycling. The Verschoon apps for phone, watch and Windows use it. Through Verschoon you work with groups, locations, pails, people, diaper changes, notifications and more. Access is checked for every record: you only see and change the data you have been given access to.
+
+This plugin connects Cursor to the [Verschoon](https://verschoon.nl) platform through the official Verschoon MCP server at `https://mcp.verschoon.nl/mcp`.
 
 ## Usage
 1. Install the **Verschoon** plugin from the Cursor Marketplace.
