@@ -1,7 +1,7 @@
 {
   "name": "verschoon",
   "displayName": "Verschoon",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Connect Cursor to Verschoon through the official Verschoon MCP server. Sign in with your Verschoon account to work with your Verschoon data from the agent.",
   "author": {
     "name": "Verschoon",
@@ -14,5 +14,6 @@
     "mcp"
   ],
   "logo": "assets/logo.svg",
-  "mcpServers": "./mcp.json"
+  "mcpServers": "./mcp.json",
+  "skills": "./skills/"
 }

@@ -22,3 +22,7 @@ No secrets are stored in this repository.
 
 ## Support
 https://verschoon.nl
+
+## Skills
+
+- **Verschoon - Account koppelen en migreren** (skills/account-link-and-migrate): guided, admin-only workflow to create or migrate a Verschoon user account and link it to a person, groups and locations. Read-only until you confirm the proposal.
