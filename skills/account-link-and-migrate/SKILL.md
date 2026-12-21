@@ -1,120 +1,118 @@
 ---
-name: Verschoon - Account koppelen en migreren
-description: Begeleidt (als admin) stap voor stap het aanmaken of migreren van een Verschoon-gebruikersaccount (User) en het koppelen aan een Person, UserGroups & PersonGroups en locaties (UserLocations & LocationGroups) op Staging of Production; read-only tot bevestiging.
+name: Verschoon - Link and Migrate Account
+description: Guides an admin step by step through creating or migrating a Verschoon user account (User) and linking it to a Person, UserGroups & PersonGroups and locations (UserLocations & LocationGroups); read-only until the user confirms.
 ---
 
-# Verschoon - Account koppelen en migreren
+# Verschoon - Link and Migrate Account
 
-Begeleid het stapsgewijs aanmaken of migreren van een Verschoon-gebruikersaccount (`User`) en het koppelen aan een `Person`, `UserGroups` & `PersonGroups` en locaties (`UserLocations` & `LocationGroups`) via de Verschoon MCP-connector. Antwoord in het Nederlands.
+Guide the step-by-step creation or migration of a Verschoon user account (`User`) and link it to a `Person`, `UserGroups` & `PersonGroups`, and locations (`UserLocations` & `LocationGroups`) through the Verschoon MCP server. Reply in the user's language.
 
-## Voorwaarden en werkwijze
+## Requirements and approach
 
-- **Admin-rechten vereist:** voor deze migratie moet je al als Administrator geautoriseerd zijn op de doelomgeving.
-- **Elke stap via een keuzekaart:** presenteer **voor elke stap** een interactieve keuzekaart (indien ondersteund door de client) of duidelijke genummerde keuzes: (eventueel gestapte) kaart met de mogelijke antwoorden/suggesties. Bied vrije invoer aan bij vragen waar de gebruiker ook een eigen waarde moet kunnen typen (zoals e-mailadres, naam, telefoonnummer, wachtwoord, geboortedatum, adres of aangepaste naam). Stel nooit losse tekstvragen in de chat wanneer een kaart mogelijk is.
-- **Keuzekaarten voor alle invoer en bevestigingen:** gebruik bij elke vraag om invoer, een selectie, toestemming of bevestiging (en altijd vóór een schrijvende API-stap zoals `post_*`, `put_*` of `delete_*`) een interactieve keuzekaart als de client die ondersteunt, anders duidelijke genummerde keuzes.
-- **Meegegeven velden overslaan:** velden die de gebruiker al direct heeft opgegeven hoef je niet opnieuw op de kaart te vragen.
-- **Eerst verzamelen, dan bevestigen, dan uitvoeren:** doe tijdens stappen 1 t/m 4 **alleen read-only controles** en leg alle keuzes vast. Voer nog geen enkele schrijfactie uit totdat de gebruiker het volledige voorstel in stap 5 op de bevestigingskaart heeft goedgekeurd.
-- **Niet-destructief:** verwijder geen bestaande koppelingen of gegevens zonder expliciet akkoord. Print of herhaal nooit wachtwoorden in de chat.
-
----
-
-## Stap 1 — Gegevens voor `User` (account) verzamelen (kaart)
-
-Exacte OpenAPI-velden voor `POST /Users` (`post_users`) en `PUT /Users/{id}` (`put_users_by_id`):
-
-1. **Identiteit ophalen (kaart, als nog niet meegegeven):**
-   - Toon een gestapte kaart (vrije invoer) voor ontbrekende basisvelden:
-     - **`email`** (verplicht bij aanmaken; gebruik eventueel herkende suggesties of één voorbeeld/bestaand account + vrije invoer),
-     - **Naam (`firstName`, optioneel `middleName`, verplicht `lastName`):** als de gebruiker één volledige naam opgeeft, splits die automatisch in `firstName`, `middleName` (tussenvoegsel, max 16 tekens) en `lastName` en laat de splitsing indien nodig bevestigen op de kaart. *(Voor sjablonen verderop geldt: `FamilyName` = `middleName` + `lastName`, of alleen `lastName`.)*
-2. **Read-only controle:** zodra `email` of naam bekend is, controleer via `GET /Users/Search/{query}` (`get_users_search_by_query`, `includeDeleted: true`) of het account al bestaat.
-   - Bestaat het account al, toon dan eerst een kaart met de gevonden match(es) om te kiezen tussen *Bestaand account gebruiken/bijwerken* (`PUT /Users/{id}`) of *Nieuw account aanmaken* (`POST /Users`).
-3. **Overige `User`-velden (gestapte kaart voor alle nog niet meegegeven velden):**
-   - **`emailConfirmed`:** `Ja, direct bevestigd (geen mail)` / `Nee, bevestigingsmail sturen`
-   - **`password`:** `Laat API sterk tijdelijk wachtwoord genereren` (vrije invoer voor eigen wachtwoord; print wachtwoorden nooit in de chat)
-   - **`userName`:** `Zelfde als e-mailadres ({email})` (vrije invoer voor eigen gebruikersnaam)
-   - **`phoneNumber`:** `Geen telefoonnummer` (vrije invoer voor telefoonnummer; neem nooit een dummy-telefoonnummer van Staging over naar Production)
-   - **`phoneNumberConfirmed`** (vragen als niet meegegeven): `Ja` / `Nee`
-   - **`userType`:** `Personal` (aanbevolen) / `Business` / `NotSet`
-   - *(Optioneel: `icon`, max 32 tekens — alleen vragen of invullen indien relevant.)*
-
-*Let op (OpenAPI): `language` bestaat niet op `POST /Users` of `PUT /Users/{id}` (alleen `PUT /Users/me/language` voor de ingelogde gebruiker, en `language` op `Location`).*
+- **Admin rights required:** you must already be authorized as Administrator on the environment of the active Verschoon MCP server.
+- **Choice cards for all input and confirmations:** for every step, and whenever you ask for input, a selection, a permission or a confirmation (and always before an API write step such as `post_*`, `put_*` or `delete_*`), present an interactive choice card (if the client supports it) with the possible answers/suggestions, otherwise clear numbered options. Allow free-text input where the user may need to type their own value (such as email address, name, phone number, password, birth date, address or a custom name). Never ask loose text questions in the chat when a card is possible.
+- **Skip provided fields:** fields the user has already provided do not need to be asked again.
+- **Collect first, then confirm, then execute:** during steps 1 to 4 perform **read-only checks only** and record all choices. Do not perform any write action until the user has approved the complete proposal on the confirmation card in step 5.
+- **Non-destructive:** never remove existing links or data without explicit approval. Never print or repeat passwords in the chat.
 
 ---
 
-## Stap 2 — Koppeling met `Person` bepalen (kaart)
+## Step 1 — Collect the `User` (account) details (card)
 
-1. **Read-only zoeken:** zoek bestaande personen via `GET /Persons/{id}` (`get_persons_by_id`), `GET /Persons/Search/{query}` (`get_persons_search_by_query`, bijv. op voor- of achternaam) en/of `GET /Persons/ByUser/{userId}` (`get_persons_by_user_by_user_id`).
-2. **Keuzekaart (`Person`):**
-   - Toon alle gevonden matches (naam + ID) als opties op een kaart, plus de optie **`Nieuwe Person aanmaken`** (vrije invoer om op een andere naam/ID te zoeken).
-3. **Bij `Nieuwe Person aanmaken` (`POST /Persons`, `post_persons`) — gestapte kaart:**
-   - **`name`** (verplicht): keuzes `"{firstName} {middleName} {lastName}"`, `"{firstName}"`, met vrije invoer.
-   - **`gender`** (verplicht in OpenAPI): `Female` / `Male` / `NotSet`.
-   - **`birthDay`** (`date-time`, verplicht in OpenAPI): geef eventuele bekende datum of een voorbeeldoptie met vrije invoer (formaat `JJJJ-MM-DD`).
-   - Optionele rollen (meerdere keuzes mogelijk, indien niet meegegeven): `isCareGiver`, `isCared`, `isDriver`.
+Exact OpenAPI fields for `POST /Users` (`post_users`) and `PUT /Users/{id}` (`put_users_by_id`):
 
-De gekozen of nieuw aangemaakte `Person` wordt gekoppeld via `personId` op `POST /Users` of `PUT /Users/{id}`.
+1. **Identity (card, if not provided yet):**
+   - Show a stepped card (free-text input) for the missing basic fields:
+     - **`email`** (required when creating; offer recognized suggestions or an example/existing account plus free-text input),
+     - **Name (`firstName`, optional `middleName`, required `lastName`):** if the user gives one full name, split it automatically into `firstName`, `middleName` (Dutch name prefix such as "van" or "de", max 16 characters) and `lastName`, and let the split be confirmed on the card if needed. *(For the templates below: `FamilyName` = `middleName` + `lastName`, or just `lastName`.)*
+2. **Read-only check:** as soon as `email` or the name is known, check via `GET /Users/Search/{query}` (`get_users_search_by_query`, `includeDeleted: true`) whether the account already exists.
+   - If it exists, first show a card with the match(es) to choose between *Use/update existing account* (`PUT /Users/{id}`) and *Create new account* (`POST /Users`).
+3. **Other `User` fields (stepped card for every field not provided yet):**
+   - **`emailConfirmed`:** `Yes, confirmed directly (no email)` / `No, send confirmation email`
+   - **`password`:** `Let the API generate a strong temporary password` (free-text input for a custom password; never print passwords in the chat)
+   - **`userName`:** `Same as email address ({email})` (free-text input for a custom user name)
+   - **`phoneNumber`:** `No phone number` (free-text input for a phone number; never copy a dummy phone number from Staging to Production)
+   - **`phoneNumberConfirmed`** (ask if not provided): `Yes` / `No`
+   - **`userType`:** `Personal` (recommended) / `Business` / `NotSet`
+   - *(Optional: `icon`, max 32 characters — only ask or fill in when relevant.)*
 
----
-
-## Stap 3 — Koppeling met `UserGroups` & `PersonGroups` en rechten bepalen (kaart)
-
-1. **Read-only zoeken:** zoek bestaande groepen via `GET /Groups/{id}` (`get_groups_by_id`) of `GET /Groups/Search/{query}` (`get_groups_search_by_query`, bijv. op `FamilyName` of opgegeven naam).
-2. **Keuzekaart (Groep):**
-   - Toon gevonden groepen (naam + ID) als opties op een kaart, plus **`Nieuwe groep aanmaken`** (vrije invoer om op een andere naam/ID te zoeken).
-   - Inspecteer bij een bestaande groep direct read-only `GET /Groups/{id}/users` (`get_groups_by_id_users`) en `GET /Groups/{id}/persons` (`get_groups_by_id_persons`).
-3. **Bij `Nieuwe groep aanmaken` (`POST /Groups`, `post_groups`) — gestapte kaart:**
-   - **`name`** (verplicht): keuze `"Fam. {FamilyName}"` met vrije invoer.
-   - **`type`** (optioneel): `Personal` (aanbevolen) / `Business` / `NotSet`.
-4. **Rechtenkaart (`UserGroups` & `PersonGroups`):**
-   - **`UserGroups` (`PUT /Groups/{id}/users/{userId}`):** kaart met access-keuzes (`All` [aanbevolen voor eigenaar], `Manager`, `Caregiver`, `Viewer`, `Read`, `Owner`).
-   - **`PersonGroups` (`PUT /Groups/{id}/persons/{personId}`):** toon bestaande `PersonGroups`-koppelingen en bied voor elke ontbrekende persoon (de eigen `Person` en eventuele gezinsleden/kinderen) een kaart met keuzes: `All (eigenaar, isOwner: true)`, `DaycareDefault (isOwner: false)`, `ReadProfile (isOwner: false)` of `Niet koppelen`. *(OpenAPI-enum: `ReadProfile` | `RecordChanges` | `ReadOwnLocationChanges` | `ReadAllChanges` | `ReadReports` | `ManageSharing` | `Owner` | `DaycareDefault` | `All`; `None` is ongeldig.)*
+*Note (OpenAPI): `language` does not exist on `POST /Users` or `PUT /Users/{id}` (only `PUT /Users/me/language` for the signed-in user, and `language` on `Location`).*
 
 ---
 
-## Stap 4 — Koppeling met locaties (`UserLocations` & `LocationGroups`) en rechten bepalen (kaart)
+## Step 2 — Determine the `Person` link (card)
 
-1. **Read-only zoeken:** zoek bestaande locaties via `GET /Locations/{id}` (`get_locations_by_id`), `GET /Locations/ByZipCode` (`get_locations_by_zip_code` met `zipCode`, `number` en optioneel `addition`), `GET /Locations/Search/{query}` (`get_locations_search_by_query`) en eventueel `GET /Groups/{id}/locations` (`get_groups_by_id_locations`).
-2. **Keuzekaart (Locatie):**
-   - Toon gevonden locaties (naam + adres + ID) als opties op een kaart, plus **`Nieuwe locatie aanmaken`** en **`Geen locatie koppelen (overslaan)`** (vrije invoer om op postcode/huisnummer, naam of ID te zoeken).
-   - Inspecteer bij een bestaande locatie read-only `GET /Locations/{id}/users` (`get_locations_by_id_users`).
-3. **Bij `Nieuwe locatie aanmaken` (`POST /Locations`, `post_locations`) — gestapte kaart:**
-   - Adresvelden (verplicht: **`addressStreet`**, **`addressNumber`**, **`zipCode`** [min 6 tekens], **`city`**; optioneel **`addressAddition`** — zo mogelijk eerst opzoeken via `GET /Locations/ByZipCode`).
-   - **`name`** (verplicht): keuzes `"Huis van Fam. {FamilyName}"`, `"{addressStreet} {addressNumber}{addressAddition}, {city}"`, met vrije invoer.
-   - **`type`** (optioneel): `Family` (aanbevolen) / `Private` / `Care` / `Business`.
-4. **Rechtenkaart (`UserLocations` & `LocationGroups`):**
-   - **`UserLocations` (`PUT /Locations/{id}/users/{userId}`):** kaart met access-keuzes (`All` [aanbevolen voor eigen thuislocatie], `Manager`, `Caregiver`, `Viewer`, `Read`).
-   - **`LocationGroups` (`PUT /Groups/{id}/locations/{locationId}`):** kaart met keuzes: `Aan groep koppelen als eigenaar (isOwner: true)` / `Aan groep koppelen zonder eigenaarschap (isOwner: false)` / `Niet aan groep koppelen`.
+1. **Read-only search:** find existing persons via `GET /Persons/{id}` (`get_persons_by_id`), `GET /Persons/Search/{query}` (`get_persons_search_by_query`, e.g. by first or last name) and/or `GET /Persons/ByUser/{userId}` (`get_persons_by_user_by_user_id`).
+2. **Choice card (`Person`):** show all matches (name + ID) as options, plus **`Create new Person`** (free-text input to search by another name/ID).
+3. **On `Create new Person` (`POST /Persons`, `post_persons`) — stepped card:**
+   - **`name`** (required): choices `"{firstName} {middleName} {lastName}"`, `"{firstName}"`, with free-text input.
+   - **`gender`** (required in OpenAPI): `Female` / `Male` / `NotSet`.
+   - **`birthDay`** (`date-time`, required in OpenAPI): offer a known date or an example option with free-text input (format `YYYY-MM-DD`).
+   - Optional roles (multiple choices allowed, if not provided): `isCareGiver`, `isCared`, `isDriver`.
+
+The chosen or newly created `Person` is linked via `personId` on `POST /Users` or `PUT /Users/{id}`.
 
 ---
 
-## Stap 5 — Voorstel / verslag tonen en bevestiging vragen (kaart)
+## Step 3 — Determine the `UserGroups` & `PersonGroups` links and rights (card)
 
-Voordat je ook maar één schrijfactie uitvoert:
-- Stuur eerst een overzichtelijk **voorstelverslag** in het Nederlands in de chat met:
-  - de omgeving van de actieve Verschoon MCP-server (Staging of Production, indien bekend; elke MCP-server is aan één omgeving gekoppeld),
-  - **Stap 1 (`User`):** nieuw aanmaken of bestaand bijwerken, met alle verzamelde OpenAPI-velden (vermeld bij `password` alleen *opgegeven* of *wordt door de API gegenereerd*, nooit het wachtwoord zelf),
-  - **Stap 2 (`Person`):** bestaande `Person` (naam + ID) of nieuw aan te maken `Person` (`name`, `birthDay`, `gender`, optionele velden),
-  - **Stap 3 (`UserGroups` & `PersonGroups`):** bestaande of nieuw aan te maken groep, plus alle geplande gebruikers- en persoonskoppelingen en hun exacte access-enums / `isOwner`,
-  - **Stap 4 (`UserLocations` & `LocationGroups`):** bestaande of nieuw aan te maken locatie (incl. adresvelden), `UserLocations`-access en `LocationGroups` (`isOwner`), of *overslaan*.
-- Toon direct daarna een bevestigingskaart (interactieve keuzekaart of genummerde keuzes) met:
-  - **`Uitvoeren`**
-  - **`Aanpassen`** (vrije invoer)
-  - **`Annuleren`**
-- Voer bij *Aanpassen* eerst de gevraagde wijzigingen door in het voorstel en toon opnieuw de bevestigingskaart; stop bij *Annuleren*.
+1. **Read-only search:** find existing groups via `GET /Groups/{id}` (`get_groups_by_id`) or `GET /Groups/Search/{query}` (`get_groups_search_by_query`, e.g. by `FamilyName` or a given name).
+2. **Choice card (Group):**
+   - Show found groups (name + ID) as options, plus **`Create new group`** (free-text input to search by another name/ID).
+   - For an existing group, inspect read-only `GET /Groups/{id}/users` (`get_groups_by_id_users`) and `GET /Groups/{id}/persons` (`get_groups_by_id_persons`).
+3. **On `Create new group` (`POST /Groups`, `post_groups`) — stepped card:**
+   - **`name`** (required): choice `"Fam. {FamilyName}"` (Dutch for "Family {FamilyName}") with free-text input.
+   - **`type`** (optional): `Personal` (recommended) / `Business` / `NotSet`.
+4. **Rights card (`UserGroups` & `PersonGroups`):**
+   - **`UserGroups` (`PUT /Groups/{id}/users/{userId}`):** card with access choices (`All` [recommended for the owner], `Manager`, `Caregiver`, `Viewer`, `Read`, `Owner`).
+   - **`PersonGroups` (`PUT /Groups/{id}/persons/{personId}`):** show the existing `PersonGroups` links and, for every missing person (the user's own `Person` and any family members/children), a card with: `All (owner, isOwner: true)`, `DaycareDefault (isOwner: false)`, `ReadProfile (isOwner: false)` or `Do not link`. *(OpenAPI enum: `ReadProfile` | `RecordChanges` | `ReadOwnLocationChanges` | `ReadAllChanges` | `ReadReports` | `ManageSharing` | `Owner` | `DaycareDefault` | `All`; `None` is invalid.)*
 
 ---
 
-## Stap 6 — Uitvoeren (pas na bevestiging)
+## Step 4 — Determine the location links (`UserLocations` & `LocationGroups`) and rights (card)
 
-Voer de goedgekeurde stappen in volgorde uit:
-1. Maak indien nodig de `Person` aan via `POST /Persons` (`post_persons`).
-2. Maak de `User` aan via `POST /Users` (`post_users`, met `personId`) of werk het bestaande account bij via `PUT /Users/{id}` (`put_users_by_id`).
-3. Maak indien nodig de groep aan via `POST /Groups` (`post_groups`), koppel de `User` via `PUT /Groups/{id}/users/{userId}` (`put_groups_by_id_users_by_user_id`) en koppel ontbrekende personen via `PUT /Groups/{id}/persons/{personId}` (`put_groups_by_id_persons_by_person_id`).
-4. Maak indien nodig de locatie aan via `POST /Locations` (`post_locations`), koppel de `User` via `PUT /Locations/{id}/users/{userId}` (`put_locations_by_id_users_by_user_id`) en koppel indien gewenst de groep via `PUT /Groups/{id}/locations/{locationId}` (`put_groups_by_id_locations_by_location_id`).
+1. **Read-only search:** find existing locations via `GET /Locations/{id}` (`get_locations_by_id`), `GET /Locations/ByZipCode` (`get_locations_by_zip_code` with `zipCode`, `number` and optional `addition`), `GET /Locations/Search/{query}` (`get_locations_search_by_query`) and optionally `GET /Groups/{id}/locations` (`get_groups_by_id_locations`).
+2. **Choice card (Location):**
+   - Show found locations (name + address + ID) as options, plus **`Create new location`** and **`Do not link a location (skip)`** (free-text input to search by zip code/house number, name or ID).
+   - For an existing location, inspect read-only `GET /Locations/{id}/users` (`get_locations_by_id_users`).
+3. **On `Create new location` (`POST /Locations`, `post_locations`) — stepped card:**
+   - Address fields (required: **`addressStreet`**, **`addressNumber`**, **`zipCode`** [min 6 characters], **`city`**; optional **`addressAddition`** — look them up first via `GET /Locations/ByZipCode` where possible).
+   - **`name`** (required): choices `"Huis van Fam. {FamilyName}"` (Dutch for "Home of the {FamilyName} family"), `"{addressStreet} {addressNumber}{addressAddition}, {city}"`, with free-text input.
+   - **`type`** (optional): `Family` (recommended) / `Private` / `Care` / `Business`.
+4. **Rights card (`UserLocations` & `LocationGroups`):**
+   - **`UserLocations` (`PUT /Locations/{id}/users/{userId}`):** card with access choices (`All` [recommended for the own home location], `Manager`, `Caregiver`, `Viewer`, `Read`).
+   - **`LocationGroups` (`PUT /Groups/{id}/locations/{locationId}`):** card with: `Link to group as owner (isOwner: true)` / `Link to group without ownership (isOwner: false)` / `Do not link to group`.
 
 ---
 
-## Stap 7 — Verifiëren en rapporteren
+## Step 5 — Show the proposal and ask for confirmation (card)
 
-- Controleer achteraf read-only via `GET /Groups/{id}/users`, `GET /Groups/{id}/persons`, `GET /Persons/ByUser/{userId}` en (indien gekoppeld) `GET /Locations/{id}/users` en `GET /Groups/{id}/locations`.
-- Sluit af met een kort Nederlands eindverslag van de uitgevoerde acties, ID's, rechten en het resultaat van de eindcontrole.
+Before performing any write action:
+- First send a clear **proposal summary** in the chat with:
+  - the environment of the active Verschoon MCP server (Staging or Production, if known; every MCP server is bound to one environment),
+  - **Step 1 (`User`):** create new or update existing, with all collected OpenAPI fields (for `password` only state *provided* or *generated by the API*, never the password itself),
+  - **Step 2 (`Person`):** existing `Person` (name + ID) or new `Person` to create (`name`, `birthDay`, `gender`, optional fields),
+  - **Step 3 (`UserGroups` & `PersonGroups`):** existing or new group, plus all planned user and person links with their exact access enums / `isOwner`,
+  - **Step 4 (`UserLocations` & `LocationGroups`):** existing or new location (incl. address fields), `UserLocations` access and `LocationGroups` (`isOwner`), or *skip*.
+- Directly after that, show a confirmation card with:
+  - **`Execute`**
+  - **`Adjust`** (free-text input)
+  - **`Cancel`**
+- On *Adjust*, apply the requested changes to the proposal and show the confirmation card again; stop on *Cancel*.
+
+---
+
+## Step 6 — Execute (only after confirmation)
+
+Execute the approved steps in order:
+1. Create the `Person` if needed via `POST /Persons` (`post_persons`).
+2. Create the `User` via `POST /Users` (`post_users`, with `personId`) or update the existing account via `PUT /Users/{id}` (`put_users_by_id`).
+3. Create the group if needed via `POST /Groups` (`post_groups`), link the `User` via `PUT /Groups/{id}/users/{userId}` (`put_groups_by_id_users_by_user_id`) and link missing persons via `PUT /Groups/{id}/persons/{personId}` (`put_groups_by_id_persons_by_person_id`).
+4. Create the location if needed via `POST /Locations` (`post_locations`), link the `User` via `PUT /Locations/{id}/users/{userId}` (`put_locations_by_id_users_by_user_id`) and, if requested, link the group via `PUT /Groups/{id}/locations/{locationId}` (`put_groups_by_id_locations_by_location_id`).
+
+---
+
+## Step 7 — Verify and report
+
+- Verify read-only afterwards via `GET /Groups/{id}/users`, `GET /Groups/{id}/persons`, `GET /Persons/ByUser/{userId}` and (if linked) `GET /Locations/{id}/users` and `GET /Groups/{id}/locations`.
+- Finish with a short final report (in the user's language) of the actions performed, IDs, rights and the result of the final check.

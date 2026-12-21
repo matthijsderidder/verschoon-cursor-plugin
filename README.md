@@ -25,4 +25,4 @@ https://verschoon.nl
 
 ## Skills
 
-- **Verschoon - Account koppelen en migreren** (skills/account-link-and-migrate): guided, admin-only workflow to create or migrate a Verschoon user account and link it to a person, groups and locations. Read-only until you confirm the proposal.
+- **Verschoon - Link and Migrate Account** (skills/account-link-and-migrate, Dutch version in SKILL.nl.md): guided, admin-only workflow to create or migrate a Verschoon user account and link it to a person, groups and locations. Read-only until you confirm the proposal.
