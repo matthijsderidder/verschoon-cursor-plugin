@@ -1,0 +1,50 @@
+---
+name: Verschoon API - Emmers
+description: "Werk met Verschoon Emmers (PailsController, 15 endpoints) via de Verschoon MCP-server: Luieremmers, waaronder slimme emmers, en de gebruikers die er toegang toe hebben."
+---
+
+# Verschoon API - Emmers
+
+Luieremmers, waaronder slimme emmers, en de gebruikers die er toegang toe hebben.
+
+- **Controller:** `PailsController`
+- **Basisroute:** `/Pails`
+- **Scopes & autorisatie:** `api.read` (`GET`), `api.write` (`POST`/`PUT`), `api.delete` (`DELETE`). Toegang wordt per record gecontroleerd op basis van je account, rollen en koppelingen met groepen, locaties, emmers en personen; beheerders (Administrators) hebben volledige toegang.
+- **Paginering:** lijst-, zoek- en filter-endpoints accepteren optionele queryparameters `skip` en `take` (standaard 100, maximaal 500; het totaal aantal staat in de `X-Total-Count`-header).
+- **Soft delete & herstellen:** verwijderen markeert een item als verwijderd; gebruik waar ondersteund `includeDeleted=true` om verwijderde items te zien, en het `/restore`-endpoint om een item te herstellen.
+- **Handige MCP-tool:** `list_pails` (handig read-only overzicht van toegankelijke, niet-verwijderde emmers, optioneel gefilterd op `locationId`).
+
+## Endpoints
+
+| Methode | Route | MCP-tool | Parameters | Request-body | Beschrijving |
+|---|---|---|---|---|---|
+| `GET` | `/Pails/{id}/users` | `get_pails_by_id_users` | `id` (path, verplicht) | - | Leden `GET /Pails/{id}/users` toont de gebruikers van een emmer en hun toegangsrechten. Met `PUT /Pails/{id}/users/{userId}` wijzig je de toegang van een gebruiker, en met `DELETE /Pails/{id}/users/{userId}` verwijder je een gebruiker. De laatste eigenaar kan niet worden gedegradeerd of verwijderd. |
+| `PUT` | `/Pails/{id}/users/{userId}` | `put_pails_by_id_users_by_user_id` | `id` (path, verplicht), `userId` (path, verplicht) | `RelationAccess` | Wijzig de toegang van een gebruiker op deze emmer (vereist ManageMembers; Owner toekennen of intrekken vereist Owner). |
+| `DELETE` | `/Pails/{id}/users/{userId}` | `delete_pails_by_id_users_by_user_id` | `id` (path, verplicht), `userId` (path, verplicht) | - | Verwijder een gebruiker van deze emmer (vereist ManageMembers, of de gebruiker zelf; een Owner verwijderen vereist Owner). |
+| `GET` | `/Pails` | `get_pails` | `includeDeleted` (query), `skip` (query), `take` (query) | - | Lijst vraag alle emmers op die je mag zien met `GET /Pails`. |
+| `POST` | `/Pails` | `post_pails` | - | `Pail` (verplicht: `name`, `diaperCapacity`, `diaperCount`, `size`, `baseColor`, `accentColor`...) | Aanmaken voeg een nieuwe emmer toe met `POST /Pails`. Je wordt zelf eigenaar van de nieuwe emmer. |
+| `PUT` | `/Pails` | `put_pails` | - | `Pail` (verplicht: `name`, `diaperCapacity`, `diaperCount`, `size`, `baseColor`, `accentColor`...) | Wijzigen sla wijzigingen aan een bestaande emmer op met `PUT /Pails`. Hiervoor heb je schrijfrechten nodig. |
+| `GET` | `/Pails/ByLocation/{locationId}` | `get_pails_by_location_by_location_id` | `locationId` (path, verplicht), `includeDeleted` (query), `skip` (query), `take` (query) | - | Filteren vraag alleen de emmers van een locatie (`GET /Pails/ByLocation/{locationId}`) of die aan een gebruiker zijn gekoppeld, direct of via een locatie of groep (`GET /Pails/ByUser/{userId}`). |
+| `GET` | `/Pails/ByUser/{userId}` | `get_pails_by_user_by_user_id` | `userId` (path, verplicht), `includeDeleted` (query), `skip` (query), `take` (query) | - | Filter emmers gekoppeld aan een gebruiker (rechtstreeks, via locatie of via groep). |
+| `GET` | `/Pails/{id}` | `get_pails_by_id` | `id` (path, verplicht), `includeDeleted` (query) | - | Opvragen haal één emmer op aan de hand van het id met `GET /Pails/{id}`. Bestaat de emmer niet of mag je hem niet zien, dan geeft de API 404 terug. |
+| `DELETE` | `/Pails/{id}` | `delete_pails_by_id` | `id` (path, verplicht) | - | Verwijderen verwijder een emmer met `DELETE /Pails/{id}`. Hiervoor heb je verwijderrechten nodig. Als emmers dat ondersteunen, wordt de emmer alleen als verwijderd gemarkeerd en kun je hem later herstellen. |
+| `GET` | `/Pails/HardwareId/{thingId}` | `get_pails_hardware_id_by_thing_id` | `thingId` (path, verplicht), `includeDeleted` (query) | - | Haal een emmer op aan de hand van het hardware-id (404 als niet gevonden of geen toegang). |
+| `GET` | `/Pails/DeviceId/{thingId}` | `get_pails_device_id_by_thing_id` | `thingId` (path, verplicht), `includeDeleted` (query) | - | Opzoeken op apparaat `GET /Pails/DeviceId/{thingId}` en `GET /Pails/ThingId/{thingId}` geven de emmer met een bepaald apparaat-id (chip-id) terug. |
+| `GET` | `/Pails/ThingId/{thingId}` | `get_pails_thing_id_by_thing_id` | `thingId` (path, verplicht), `includeDeleted` (query) | - | Haal een emmer op aan de hand van het thing-/hardware-id (404 als niet gevonden of geen toegang). |
+| `GET` | `/Pails/Search/{query}` | `get_pails_search_by_query` | `query` (path, verplicht), `includeDeleted` (query), `skip` (query), `take` (query) | - | Zoeken zoek emmers op naam met `GET /Pails/Search/{query}`. |
+| `POST` | `/Pails/{id}/restore` | `post_pails_by_id_restore` | `id` (path, verplicht) | - | Herstellen zet een verwijderde emmer terug met `POST /Pails/{id}/restore`. |
+
+## Gebruik en veiligheidsregels
+
+- **Eerst lezen:** `GET`-endpoints mag je direct aanroepen om gegevens op te halen en te controleren.
+- **Interactieve keuzes:** presenteer een interactieve keuzekaart (indien ondersteund door de client, anders duidelijke genummerde keuzes) wanneer de gebruiker records, opties of ontbrekende waarden moet kiezen.
+- **Bevestigen vóór wijzigingen:** vat vóór elke `POST`-, `PUT`-, `PATCH`- of `DELETE`-aanroep de geplande wijziging samen (doelresource, belangrijkste velden en impact) en vraag om expliciete bevestiging van de gebruiker.
+- **Privacy:** print of herhaal nooit wachtwoorden, tokens of secrets in de chat.
+
+## Gerelateerde skills
+
+- `api-pail-commands`
+- `api-pail-events`
+- `api-pail-broadcasts`
+- `api-pail-notification-preferences`
+- `api-locations`
