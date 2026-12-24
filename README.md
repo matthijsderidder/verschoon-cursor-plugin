@@ -31,7 +31,7 @@ Each skill has an English `SKILL.md` and a Dutch translation in `SKILL.nl.md`.
 
 - **Verschoon - Link and Migrate Account** (`skills/account-link-and-migrate`): guided, admin-only workflow to create or migrate a Verschoon user account and link it to a person, groups and locations. Read-only until you confirm the proposal.
 
-### API skills (41 controllers, 1-on-1 with Verschoon.Api)
+### API skills (46 controllers, 1-on-1 with Verschoon.Api)
 
 | Skill | Controller | Endpoints | Description |
 |---|---|---|---|
@@ -46,16 +46,21 @@ Each skill has an English `SKILL.md` and a Dutch translation in `SKILL.nl.md`.
 | **Verschoon API - Chat participants** (`skills/api-chat-participants`) | `ChatParticipantsController` | 7 | The people taking part in chat conversations. |
 | **Verschoon API - Collection areas** (`skills/api-collection-areas`) | `CollectionAreasController` | 7 | The areas in which bags are collected. |
 | **Verschoon API - Contact requests** (`skills/api-contact-requests`) | `ContactRequestsController` | 7 | Requests sent through the contact form. |
+| **Verschoon API - Diaper barcodes** (`skills/api-diaper-barcodes`) | `DiaperBarcodesController` | 8 | Barcodes of diapers (for example per pack size or country), each belonging to a diaper. |
 | **Verschoon API - Diaper brands** (`skills/api-diaper-brands`) | `DiaperBrandsController` | 7 | The brands of diapers. |
 | **Verschoon API - Diaper changes** (`skills/api-diaper-changes`) | `DiaperChangesController` | 7 | Registered diaper changes, including their details. |
+| **Verschoon API - Diaper series** (`skills/api-diaper-series`) | `DiaperSeriesController` | 8 | Diaper series, each belonging to a diaper brand and grouping the diapers (sizes) of that series. |
 | **Verschoon API - Diapers** (`skills/api-diapers`) | `DiapersController` | 8 | Diapers, each belonging to a diaper brand. |
+| **Verschoon API - Feature fields** (`skills/api-feature-fields`) | `FeatureFieldsController` | 7 | Feature fields: the shared questions (fields) used across feature forms. |
 | **Verschoon API - Features** (`skills/api-features`) | `FeaturesController` | 8 | Features that a license can enable. |
 | **Verschoon API - Groups** (`skills/api-groups`) | `GroupsController` | 19 | Groups such as families, organisations and daycares, together with their members. |
 | **Verschoon API - Join requests** (`skills/api-join-requests`) | `JoinRequestsController` | 7 | Requests to join. |
+| **Verschoon API - Leads** (`skills/api-leads`) | `LeadsController` | 6 | Leads: visits to the public website with their source and campaign information. |
 | **Verschoon API - Licenses** (`skills/api-licenses`) | `LicensesController` | 13 | Licenses of groups; a license determines which features are available. |
 | **Verschoon API - Locations** (`skills/api-locations`) | `LocationsController` | 15 | Locations, for example of a daycare or a family, and the users who have access to them. |
 | **Verschoon API - Message templates** (`skills/api-message-templates`) | `MessageTemplatesController` | 7 | Templates used for messages. |
 | **Verschoon API - Notifications** (`skills/api-notifications`) | `NotificationsController` | 4 | The notifications of the signed-in user. |
+| **Verschoon API - Orders** (`skills/api-orders`) | `OrdersController` | 6 | Orders. |
 | **Verschoon API - Pail broadcasts** (`skills/api-pail-broadcasts`) | `PailBroadcastsController` | 5 | Send a command to multiple smart pails at once (by pail list, location, group, or all registered pails) and inspect per-pail broadcast delivery status. |
 | **Verschoon API - Pail commands** (`skills/api-pail-commands`) | `PailCommandsController` | 22 | Commands for smart pails. The pail is identified by its device id in the route. A command is sent asynchronously: the API confirms that it was sent, and the pail reports the result separately. These endpoints require the api.commands scope. |
 | **Verschoon API - Pail events** (`skills/api-pail-events`) | `PailEventsController` | 7 | Events reported by or recorded for pails. |

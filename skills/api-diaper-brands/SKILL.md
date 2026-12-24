@@ -36,3 +36,5 @@ The brands of diapers.
 
 - `api-diapers`
 - `api-diaper-changes`
+- `api-diaper-series`
+- `api-diaper-barcodes`

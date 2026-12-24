@@ -37,3 +37,5 @@ Luiers, elk horend bij een luiermerk.
 
 - `api-diaper-brands`
 - `api-diaper-changes`
+- `api-diaper-series`
+- `api-diaper-barcodes`

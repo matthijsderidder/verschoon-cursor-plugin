@@ -36,3 +36,4 @@ Features die een licentie kan vrijgeven.
 ## Gerelateerde skills
 
 - `api-licenses`
+- `api-feature-fields`

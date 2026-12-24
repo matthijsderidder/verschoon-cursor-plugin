@@ -37,3 +37,5 @@ Diapers, each belonging to a diaper brand.
 
 - `api-diaper-brands`
 - `api-diaper-changes`
+- `api-diaper-series`
+- `api-diaper-barcodes`

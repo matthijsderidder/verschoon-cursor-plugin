@@ -36,3 +36,5 @@ De merken van luiers.
 
 - `api-diapers`
 - `api-diaper-changes`
+- `api-diaper-series`
+- `api-diaper-barcodes`

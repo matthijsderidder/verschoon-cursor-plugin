@@ -36,3 +36,4 @@ Features that a license can enable.
 ## Related skills
 
 - `api-licenses`
+- `api-feature-fields`
