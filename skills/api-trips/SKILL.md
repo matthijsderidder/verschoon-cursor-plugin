@@ -1,6 +1,6 @@
 ---
 name: Verschoon API - Trips
-description: "Work with Verschoon Trips (TripsController, 18 endpoints) via the Verschoon MCP server: Collection trips: planning, starting, finishing, cancelling, and managing trip stops."
+description: "Work with Verschoon Trips (TripsController, 20 endpoints) via the Verschoon MCP server: Collection trips: planning, starting, finishing, cancelling, and managing trip stops."
 ---
 
 # Verschoon API - Trips
@@ -35,6 +35,8 @@ Collection trips: planning, starting, finishing, cancelling, and managing trip s
 | `PUT` | `/Trips/{id}/Stops/{stopId}` | `put_trips_by_id_stops_by_stop_id` | `id` (path, required), `stopId` (path, required) | `TripStop` (required: `tripId`, `locationId`, `sortOrder`, `type`, `status`, `plannedBags`...) | Update a stop on a trip. |
 | `DELETE` | `/Trips/{id}/Stops/{stopId}` | `delete_trips_by_id_stops_by_stop_id` | `id` (path, required), `stopId` (path, required) | - | Remove a stop from a trip. |
 | `POST` | `/Trips/{id}/Stops/{stopId}/Complete` | `post_trips_by_id_stops_by_stop_id_complete` | `id` (path, required), `stopId` (path, required) | JSON body | Mark a trip stop as completed. |
+| `GET` | `/Trips/my-stops` | `get_trips_my_stops` | `from` (query), `to` (query), `locationId` (query), `skip` (query), `take` (query) | - | Planned and past pickups (trip stops, `TripPickup`) at your own locations, for an agenda. Does not contain the driver or the other stops of the trip. |
+| `GET` | `/Trips/my-pickup-days` | `get_trips_my_pickup_days` | `from` (query), `to` (query), `locationId` (query) | - | The pickup days (`PickupDay`) at your own locations between two dates (both inclusive): projected from the pickup schedule (collection area, location overrides, interval), scheduled by a trip, or extra pickups requested for a day, with absences, pickup choices and announcements. Without dates, the current month is returned. |
 
 ## Usage and safety rules
 
@@ -49,3 +51,5 @@ Collection trips: planning, starting, finishing, cancelling, and managing trip s
 - `api-vehicles`
 - `api-persons`
 - `api-locations`
+- `api-pickup-overrides`
+- `api-calendar`

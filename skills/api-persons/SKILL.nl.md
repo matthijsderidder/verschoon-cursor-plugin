@@ -27,6 +27,13 @@ Personen, zoals kinderen, verzorgers en chauffeurs.
 | `GET` | `/Persons` | `get_persons` | `includeDeleted` (query), `skip` (query), `take` (query) | - | Lijst vraag alle personen op die je mag zien met `GET /Persons`. |
 | `POST` | `/Persons/{id}/restore` | `post_persons_by_id_restore` | `id` (path, verplicht) | - | Herstellen zet een verwijderde persoon terug met `POST /Persons/{id}/restore`. |
 
+## Velden
+
+- **`isSelfChanging`**: de persoon verschoont zichzelf.
+- **`pottyStatus`** (`PottyStatus`-vlaggen): `None`, `Pee`, `Poo`, `Daytime`, `Nap`, `OnTheGo`, `Night`, `Fully`; geeft aan hoe ver de persoon is met zindelijkheid.
+- **`ownerGroupId`**: de groep waarvoor de persoon is aangemaakt. Een persoon die nog aan geen enkele groep is gekoppeld, kan door een beheerder van die groep (of de hoofdgroep daarvan) worden gekoppeld via `PUT /Groups/{id}/persons/{personId}`; anders kan alleen een Administrator de persoon direct koppelen en gebruiken anderen een deeluitnodiging (ShareInvitation).
+- **`externalReference`**: een optionele externe referentie van de persoon.
+
 ## Gebruik en veiligheidsregels
 
 - **Eerst lezen:** `GET`-endpoints mag je direct aanroepen om gegevens op te halen en te controleren.
@@ -41,3 +48,6 @@ Personen, zoals kinderen, verzorgers en chauffeurs.
 - `api-groups`
 - `api-diaper-changes`
 - `api-absences`
+- `api-person-diapers`
+- `api-person-goals`
+- `api-pairing-requests`

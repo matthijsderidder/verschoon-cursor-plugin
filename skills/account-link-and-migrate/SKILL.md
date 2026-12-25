@@ -66,6 +66,7 @@ The chosen or newly created `Person` is linked via `personId` on `POST /Users` o
 4. **Rights card (`UserGroups` & `PersonGroups`):**
    - **`UserGroups` (`PUT /Groups/{id}/users/{userId}`):** card with access choices (`All` [recommended for the owner], `Manager`, `Caregiver`, `Viewer`, `Read`, `Owner`).
    - **`PersonGroups` (`PUT /Groups/{id}/persons/{personId}`):** show the existing `PersonGroups` links and, for every missing person (the user's own `Person` and any family members/children), a card with: `All (owner, isOwner: true)`, `DaycareDefault (isOwner: false)`, `ReadProfile (isOwner: false)` or `Do not link`. *(OpenAPI enum: `ReadProfile` | `RecordChanges` | `ReadOwnLocationChanges` | `ReadAllChanges` | `ReadReports` | `ManageSharing` | `Owner` | `DaycareDefault` | `All`; `None` is invalid.)*
+   - **Existing `PersonGroups` links (especially family members/children):** also check the existing links, not only missing ones. For every relevant person (the user's own `Person` and any family members/children), check read-only whether that person has any owning group at all (a `PersonGroups` link with `isOwner: true` or the `Owner` flag in `access`, in this or any other group; e.g. via `GET /Persons/{id}` or the groups of the person). If an existing link to the chosen group has `isOwner: false` (e.g. `DaycareDefault`) and the person has no owning group yet, explicitly flag this on the card and propose upgrading that existing link via `PUT /Groups/{id}/persons/{personId}` to `All (owner, isOwner: true)` (choices: `Upgrade to All (owner, isOwner: true)` [recommended] / `Keep current access`). If the person already has an owning group, keep the existing link unchanged so ownership is not taken from another group.
 
 ---
 
@@ -107,7 +108,7 @@ Before performing any write action:
 Execute the approved steps in order:
 1. Create the `Person` if needed via `POST /Persons` (`post_persons`).
 2. Create the `User` via `POST /Users` (`post_users`, with `personId`) or update the existing account via `PUT /Users/{id}` (`put_users_by_id`).
-3. Create the group if needed via `POST /Groups` (`post_groups`), link the `User` via `PUT /Groups/{id}/users/{userId}` (`put_groups_by_id_users_by_user_id`) and link missing persons via `PUT /Groups/{id}/persons/{personId}` (`put_groups_by_id_persons_by_person_id`).
+3. Create the group if needed via `POST /Groups` (`post_groups`), link the `User` via `PUT /Groups/{id}/users/{userId}` (`put_groups_by_id_users_by_user_id`) and link missing persons via `PUT /Groups/{id}/persons/{personId}` (`put_groups_by_id_persons_by_person_id`); also update or upgrade the approved existing `PersonGroups` links via the same `PUT /Groups/{id}/persons/{personId}` (e.g. to `All (owner, isOwner: true)`).
 4. Create the location if needed via `POST /Locations` (`post_locations`), link the `User` via `PUT /Locations/{id}/users/{userId}` (`put_locations_by_id_users_by_user_id`) and, if requested, link the group via `PUT /Groups/{id}/locations/{locationId}` (`put_groups_by_id_locations_by_location_id`).
 
 ---

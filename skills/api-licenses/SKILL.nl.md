@@ -1,6 +1,6 @@
 ---
 name: Verschoon API - Licenties
-description: "Werk met Verschoon Licenties (LicensesController, 13 endpoints) via de Verschoon MCP-server: Licenties van groepen; een licentie bepaalt welke features beschikbaar zijn."
+description: "Werk met Verschoon Licenties (LicensesController, 16 endpoints) via de Verschoon MCP-server: Licenties van groepen; een licentie bepaalt welke features beschikbaar zijn."
 ---
 
 # Verschoon API - Licenties
@@ -29,6 +29,9 @@ Licenties van groepen; een licentie bepaalt welke features beschikbaar zijn.
 | `GET` | `/Licenses/{id}/features` | `get_licenses_by_id_features` | `id` (path, verplicht) | - | Lijst van features gekoppeld aan deze licentie (LicenseFeature), exclusief verwijderde features. |
 | `PUT` | `/Licenses/{id}/features/{featureId}` | `put_licenses_by_id_features_by_feature_id` | `id` (path, verplicht), `featureId` (path, verplicht) | `OwnerRelationRequest` | Koppel een feature aan deze licentie of wijzig het eigendom (alleen beheerders). |
 | `DELETE` | `/Licenses/{id}/features/{featureId}` | `delete_licenses_by_id_features_by_feature_id` | `id` (path, verplicht), `featureId` (path, verplicht) | - | Ontkoppel een feature van deze licentie (alleen beheerders). |
+| `GET` | `/Licenses/my` | `get_licenses_my` | - | - | De licenties die van toepassing zijn op je eigen groepen, direct of geërfd van een bovenliggende groep, met hun features (`MyLicense`). Bevat ook licenties die (nog) niet actief zijn; `canManage` geeft aan of je ze mag activeren met `POST /Licenses/{id}/activate`. |
+| `POST` | `/Licenses/{id}/activate` | `post_licenses_by_id_activate` | `id` (path, verplicht) | - | Activeert een selfservicelicentie van een groep waarvan je eigenaar bent; beheerders kunnen elke licentie activeren. Beheerders krijgen een melding, er wordt niets betaald. |
+| `POST` | `/Licenses/{id}/deactivate` | `post_licenses_by_id_deactivate` | `id` (path, verplicht) | - | Deactiveert een selfservicelicentie van een groep waarvan je eigenaar bent; beheerders kunnen elke licentie deactiveren. Beheerders krijgen een melding. |
 | `POST` | `/Licenses/{id}/restore` | `post_licenses_by_id_restore` | `id` (path, verplicht) | - | Herstellen zet een verwijderde licentie terug met `POST /Licenses/{id}/restore`. |
 
 ## Gebruik en veiligheidsregels

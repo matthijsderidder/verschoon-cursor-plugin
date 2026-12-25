@@ -34,6 +34,11 @@ Diaper pails, including smart pails, and the users who have access to them.
 | `GET` | `/Pails/Search/{query}` | `get_pails_search_by_query` | `query` (path, required), `includeDeleted` (query), `skip` (query), `take` (query) | - | Search find pails by name with `GET /Pails/Search/{query}`. |
 | `POST` | `/Pails/{id}/restore` | `post_pails_by_id_restore` | `id` (path, required) | - | Restore bring back a deleted pail with `POST /Pails/{id}/restore`. |
 
+## Fields
+
+- **`type`** (`PailType`): `Disposable` (0) or `Reusable` (1, for cloth diapers).
+- **`allowBatchDisposal`**: whether several diapers may be disposed in this pail at once (see `POST /DiaperChanges/dispose` in `api-diaper-changes`).
+
 ## Usage and safety rules
 
 - **Read-only first:** you may call `GET` endpoints directly to inspect existing data.
@@ -48,3 +53,5 @@ Diaper pails, including smart pails, and the users who have access to them.
 - `api-pail-broadcasts`
 - `api-pail-notification-preferences`
 - `api-locations`
+- `api-pail-requests`
+- `api-pairing-requests`

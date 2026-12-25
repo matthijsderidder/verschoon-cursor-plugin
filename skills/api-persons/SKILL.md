@@ -27,6 +27,13 @@ People, such as children, caregivers and drivers.
 | `GET` | `/Persons` | `get_persons` | `includeDeleted` (query), `skip` (query), `take` (query) | - | List get all people you are allowed to see with `GET /Persons`. |
 | `POST` | `/Persons/{id}/restore` | `post_persons_by_id_restore` | `id` (path, required) | - | Restore bring back a deleted person with `POST /Persons/{id}/restore`. |
 
+## Fields
+
+- **`isSelfChanging`**: the person changes their own diaper.
+- **`pottyStatus`** (`PottyStatus` flags): `None`, `Pee`, `Poo`, `Daytime`, `Nap`, `OnTheGo`, `Night`, `Fully`; describes how far the person is with potty training.
+- **`ownerGroupId`**: the group the person was created for. A person that is not linked to any group yet can be linked by a manager of that group (or its root group) via `PUT /Groups/{id}/persons/{personId}`; otherwise only an Administrator can link it directly, and others use a ShareInvitation.
+- **`externalReference`**: an optional external reference of the person.
+
 ## Usage and safety rules
 
 - **Read-only first:** you may call `GET` endpoints directly to inspect existing data.
@@ -41,3 +48,6 @@ People, such as children, caregivers and drivers.
 - `api-groups`
 - `api-diaper-changes`
 - `api-absences`
+- `api-person-diapers`
+- `api-person-goals`
+- `api-pairing-requests`

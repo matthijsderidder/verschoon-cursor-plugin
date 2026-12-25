@@ -36,3 +36,4 @@ Delen met wederzijdse toestemming. In plaats van iemand direct toe te voegen, st
 - `api-locations`
 - `api-pails`
 - `api-join-requests`
+- `api-pairing-requests`

@@ -38,3 +38,4 @@ Aanvragen om zakken te laten ophalen.
 - `api-routes`
 - `api-trips`
 - `api-locations`
+- `api-pickup-overrides`

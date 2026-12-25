@@ -1,6 +1,6 @@
 ---
 name: Verschoon API - Licenses
-description: "Work with Verschoon Licenses (LicensesController, 13 endpoints) via the Verschoon MCP server: Licenses of groups; a license determines which features are available."
+description: "Work with Verschoon Licenses (LicensesController, 16 endpoints) via the Verschoon MCP server: Licenses of groups; a license determines which features are available."
 ---
 
 # Verschoon API - Licenses
@@ -29,6 +29,9 @@ Licenses of groups; a license determines which features are available.
 | `GET` | `/Licenses/{id}/features` | `get_licenses_by_id_features` | `id` (path, required) | - | The features of this license (LicenseFeature). Deleted features are excluded. |
 | `PUT` | `/Licenses/{id}/features/{featureId}` | `put_licenses_by_id_features_by_feature_id` | `id` (path, required), `featureId` (path, required) | `OwnerRelationRequest` | Links a feature to this license or changes whether the license owns the feature (administrators only). (LicenseFeature) |
 | `DELETE` | `/Licenses/{id}/features/{featureId}` | `delete_licenses_by_id_features_by_feature_id` | `id` (path, required), `featureId` (path, required) | - | Unlinks a feature from this license (administrators only). (LicenseFeature) |
+| `GET` | `/Licenses/my` | `get_licenses_my` | - | - | The licenses that apply to your own groups, directly or inherited from a parent group, with their features (`MyLicense`). Also contains licenses that are not active (yet); `canManage` tells whether you may activate them with `POST /Licenses/{id}/activate`. |
+| `POST` | `/Licenses/{id}/activate` | `post_licenses_by_id_activate` | `id` (path, required) | - | Activates a self-service license of a group you own; administrators can activate every license. Administrators are notified, no payment is made. |
+| `POST` | `/Licenses/{id}/deactivate` | `post_licenses_by_id_deactivate` | `id` (path, required) | - | Deactivates a self-service license of a group you own; administrators can deactivate every license. Administrators are notified. |
 | `POST` | `/Licenses/{id}/restore` | `post_licenses_by_id_restore` | `id` (path, required) | - | Restore bring back a deleted license with `POST /Licenses/{id}/restore`. |
 
 ## Usage and safety rules

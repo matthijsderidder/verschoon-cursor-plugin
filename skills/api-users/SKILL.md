@@ -1,6 +1,6 @@
 ---
 name: Verschoon API - Users
-description: "Work with Verschoon Users (UsersController, 9 endpoints) via the Verschoon MCP server: Verschoon user accounts: inspect your own profile and language preference, and (as Administrator) search, create, update, soft-delete, and restore user accounts."
+description: "Work with Verschoon Users (UsersController, 10 endpoints) via the Verschoon MCP server: Verschoon user accounts: inspect your own profile and language preference, and (as Administrator) search, create, update, soft-delete, and restore user accounts."
 ---
 
 # Verschoon API - Users
@@ -19,6 +19,7 @@ Verschoon user accounts: inspect your own profile and language preference, and (
 | Method | Route | MCP Tool | Parameters | Request Body | Summary |
 |---|---|---|---|---|---|
 | `GET` | `/Users/me` | `get_users_me` | - | - | The user of the current access token. |
+| `PUT` | `/Users/me` | `put_users_me` | - | `UpdateMyProfileRequest` | Updates your own profile (`firstName`, `middleName`, `lastName`, `phoneNumber`, `icon`). Omitted (null) fields are left unchanged; an empty middle name, phone number or icon clears it. The language is changed with `PUT /Users/me/language`. |
 | `GET` | `/Users/{id}` | `get_users_by_id` | `id` (path, required), `includeDeleted` (query) | - | The user with the given id: yourself, or any user when you are an Administrator. |
 | `PUT` | `/Users/{id}` | `put_users_by_id` | `id` (path, required) | `UpdateUserRequest` | Updates a user through the Identity user manager: yourself, or any user when you are an Administrator. Omitted (null) fields are left unchanged. Users may change their own user name, first, middle and last name, phone number and icon; email address, user type, linked Person and the confirmed flags can only be changed by an Administrator. Changing the email address does not change the user name. A deleted user can not be updated (404) until it is restored. |
 | `DELETE` | `/Users/{id}` | `delete_users_by_id` | `id` (path, required) | - | Soft deletes a user (Deleted = UTC now), locks the account (LockoutEnd = maximum) and renews the security stamp so the user can no longer sign in (Administrators only). Use restore to bring the user back. |

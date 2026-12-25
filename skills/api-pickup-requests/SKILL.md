@@ -38,3 +38,4 @@ Requests to have bags picked up.
 - `api-routes`
 - `api-trips`
 - `api-locations`
+- `api-pickup-overrides`

@@ -1,6 +1,6 @@
 ---
 name: Verschoon API - Ritten
-description: "Werk met Verschoon Ritten (TripsController, 18 endpoints) via de Verschoon MCP-server: Ophaalritten: ritten plannen, starten, afronden, annuleren en ritstops beheren."
+description: "Werk met Verschoon Ritten (TripsController, 20 endpoints) via de Verschoon MCP-server: Ophaalritten: ritten plannen, starten, afronden, annuleren en ritstops beheren."
 ---
 
 # Verschoon API - Ritten
@@ -35,6 +35,8 @@ Ophaalritten: ritten plannen, starten, afronden, annuleren en ritstops beheren.
 | `PUT` | `/Trips/{id}/Stops/{stopId}` | `put_trips_by_id_stops_by_stop_id` | `id` (path, verplicht), `stopId` (path, verplicht) | `TripStop` (verplicht: `tripId`, `locationId`, `sortOrder`, `type`, `status`, `plannedBags`...) | Werk een stop van een rit bij. |
 | `DELETE` | `/Trips/{id}/Stops/{stopId}` | `delete_trips_by_id_stops_by_stop_id` | `id` (path, verplicht), `stopId` (path, verplicht) | - | Verwijder een stop van een rit. |
 | `POST` | `/Trips/{id}/Stops/{stopId}/Complete` | `post_trips_by_id_stops_by_stop_id_complete` | `id` (path, verplicht), `stopId` (path, verplicht) | JSON body | Markeer een ritstop als voltooid. |
+| `GET` | `/Trips/my-stops` | `get_trips_my_stops` | `from` (query), `to` (query), `locationId` (query), `skip` (query), `take` (query) | - | Geplande en eerdere ophalingen (ritstops, `TripPickup`) op je eigen locaties, voor een agenda. Bevat niet de chauffeur of de andere stops van de rit. |
+| `GET` | `/Trips/my-pickup-days` | `get_trips_my_pickup_days` | `from` (query), `to` (query), `locationId` (query) | - | De ophaaldagen (`PickupDay`) op je eigen locaties tussen twee datums (beide inclusief): geprojecteerd uit het ophaalschema (ophaalgebied, locatie-overrides, interval), ingepland door een rit, of extra ophalingen die voor een dag zijn aangevraagd, met afwezigheden, ophaalkeuzes en aankondigingen. Zonder datums wordt de huidige maand teruggegeven. |
 
 ## Gebruik en veiligheidsregels
 
@@ -49,3 +51,5 @@ Ophaalritten: ritten plannen, starten, afronden, annuleren en ritstops beheren.
 - `api-vehicles`
 - `api-persons`
 - `api-locations`
+- `api-pickup-overrides`
+- `api-calendar`

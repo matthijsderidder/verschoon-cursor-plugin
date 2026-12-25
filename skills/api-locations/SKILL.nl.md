@@ -34,6 +34,10 @@ Locaties, bijvoorbeeld van een kinderdagverblijf of een gezin, en de gebruikers 
 | `GET` | `/Locations` | `get_locations` | `includeDeleted` (query), `skip` (query), `take` (query) | - | Lijst vraag alle locaties op die je mag zien met `GET /Locations`. |
 | `POST` | `/Locations/{id}/restore` | `post_locations_by_id_restore` | `id` (path, verplicht) | - | Herstellen zet een verwijderde locatie terug met `POST /Locations/{id}/restore`. |
 
+## Velden
+
+- **`overridePickupDay`** en **`overridePickupState`**: of de locatie de ophaaldag en de ophaalstatus van haar ophaalgebied overschrijft.
+
 ## Gebruik en veiligheidsregels
 
 - **Eerst lezen:** `GET`-endpoints mag je direct aanroepen om gegevens op te halen en te controleren.
@@ -49,3 +53,7 @@ Locaties, bijvoorbeeld van een kinderdagverblijf of een gezin, en de gebruikers 
 - `api-location-cache`
 - `api-projects`
 - `api-routes`
+- `api-move-requests`
+- `api-pail-requests`
+- `api-pickup-overrides`
+- `api-calendar`

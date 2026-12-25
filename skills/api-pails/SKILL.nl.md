@@ -34,6 +34,11 @@ Luieremmers, waaronder slimme emmers, en de gebruikers die er toegang toe hebben
 | `GET` | `/Pails/Search/{query}` | `get_pails_search_by_query` | `query` (path, verplicht), `includeDeleted` (query), `skip` (query), `take` (query) | - | Zoeken zoek emmers op naam met `GET /Pails/Search/{query}`. |
 | `POST` | `/Pails/{id}/restore` | `post_pails_by_id_restore` | `id` (path, verplicht) | - | Herstellen zet een verwijderde emmer terug met `POST /Pails/{id}/restore`. |
 
+## Velden
+
+- **`type`** (`PailType`): `Disposable` (0) of `Reusable` (1, voor wasbare luiers).
+- **`allowBatchDisposal`**: of er meerdere luiers tegelijk in deze emmer mogen worden gegooid (zie `POST /DiaperChanges/dispose` in `api-diaper-changes`).
+
 ## Gebruik en veiligheidsregels
 
 - **Eerst lezen:** `GET`-endpoints mag je direct aanroepen om gegevens op te halen en te controleren.
@@ -48,3 +53,5 @@ Luieremmers, waaronder slimme emmers, en de gebruikers die er toegang toe hebben
 - `api-pail-broadcasts`
 - `api-pail-notification-preferences`
 - `api-locations`
+- `api-pail-requests`
+- `api-pairing-requests`

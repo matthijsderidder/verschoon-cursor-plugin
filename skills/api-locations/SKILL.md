@@ -34,6 +34,10 @@ Locations, for example of a daycare or a family, and the users who have access t
 | `GET` | `/Locations` | `get_locations` | `includeDeleted` (query), `skip` (query), `take` (query) | - | List get all locations you are allowed to see with `GET /Locations`. |
 | `POST` | `/Locations/{id}/restore` | `post_locations_by_id_restore` | `id` (path, required) | - | Restore bring back a deleted location with `POST /Locations/{id}/restore`. |
 
+## Fields
+
+- **`overridePickupDay`** and **`overridePickupState`**: whether the location overrides the pickup day and pickup state of its collection area.
+
 ## Usage and safety rules
 
 - **Read-only first:** you may call `GET` endpoints directly to inspect existing data.
@@ -49,3 +53,7 @@ Locations, for example of a daycare or a family, and the users who have access t
 - `api-location-cache`
 - `api-projects`
 - `api-routes`
+- `api-move-requests`
+- `api-pail-requests`
+- `api-pickup-overrides`
+- `api-calendar`

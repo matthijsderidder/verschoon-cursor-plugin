@@ -36,3 +36,4 @@ Sharing with mutual consent. Instead of adding someone directly, the owner sends
 - `api-locations`
 - `api-pails`
 - `api-join-requests`
+- `api-pairing-requests`

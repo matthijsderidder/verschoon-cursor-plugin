@@ -31,7 +31,7 @@ Each skill has an English `SKILL.md` and a Dutch translation in `SKILL.nl.md`.
 
 - **Verschoon - Link and Migrate Account** (`skills/account-link-and-migrate`): guided, admin-only workflow to create or migrate a Verschoon user account and link it to a person, groups and locations. Read-only until you confirm the proposal.
 
-### API skills (46 controllers, 1-on-1 with Verschoon.Api)
+### API skills (53 controllers, 1-on-1 with Verschoon.Api)
 
 | Skill | Controller | Endpoints | Description |
 |---|---|---|---|
@@ -40,6 +40,7 @@ Each skill has an English `SKILL.md` and a Dutch translation in `SKILL.nl.md`.
 | **Verschoon API - Announcements** (`skills/api-announcements`) | `AnouncementsController` | 7 | Announcements shown to users. The route keeps the original spelling, Anouncements. |
 | **Verschoon API - Bag changes** (`skills/api-bag-changes`) | `BagChangesController` | 7 | Records of bags that were replaced in a pail. |
 | **Verschoon API - Bag requests** (`skills/api-bag-requests`) | `BagRequestsController` | 7 | Requests for new bags. |
+| **Verschoon API - Calendar** (`skills/api-calendar`) | `CalendarController` | 1 | Public holidays, school holidays and local holidays for the agenda. |
 | **Verschoon API - Chat attachments** (`skills/api-chat-attachments`) | `ChatAttachmentsController` | 7 | Files attached to chat messages. |
 | **Verschoon API - Chat conversations** (`skills/api-chat-threads`) | `ChatThreadsController` | 7 | Chat conversations (threads) and their topic. |
 | **Verschoon API - Chat messages** (`skills/api-chat-messages`) | `ChatMessagesController` | 7 | The messages in chat conversations. |
@@ -48,7 +49,7 @@ Each skill has an English `SKILL.md` and a Dutch translation in `SKILL.nl.md`.
 | **Verschoon API - Contact requests** (`skills/api-contact-requests`) | `ContactRequestsController` | 7 | Requests sent through the contact form. |
 | **Verschoon API - Diaper barcodes** (`skills/api-diaper-barcodes`) | `DiaperBarcodesController` | 8 | Barcodes of diapers (for example per pack size or country), each belonging to a diaper. |
 | **Verschoon API - Diaper brands** (`skills/api-diaper-brands`) | `DiaperBrandsController` | 7 | The brands of diapers. |
-| **Verschoon API - Diaper changes** (`skills/api-diaper-changes`) | `DiaperChangesController` | 7 | Registered diaper changes, including their details. |
+| **Verschoon API - Diaper changes** (`skills/api-diaper-changes`) | `DiaperChangesController` | 10 | Registered diaper changes, including their details. |
 | **Verschoon API - Diaper series** (`skills/api-diaper-series`) | `DiaperSeriesController` | 8 | Diaper series, each belonging to a diaper brand and grouping the diapers (sizes) of that series. |
 | **Verschoon API - Diapers** (`skills/api-diapers`) | `DiapersController` | 8 | Diapers, each belonging to a diaper brand. |
 | **Verschoon API - Feature fields** (`skills/api-feature-fields`) | `FeatureFieldsController` | 7 | Feature fields: the shared questions (fields) used across feature forms. |
@@ -56,17 +57,23 @@ Each skill has an English `SKILL.md` and a Dutch translation in `SKILL.nl.md`.
 | **Verschoon API - Groups** (`skills/api-groups`) | `GroupsController` | 19 | Groups such as families, organisations and daycares, together with their members. |
 | **Verschoon API - Join requests** (`skills/api-join-requests`) | `JoinRequestsController` | 7 | Requests to join. |
 | **Verschoon API - Leads** (`skills/api-leads`) | `LeadsController` | 6 | Leads: visits to the public website with their source and campaign information. |
-| **Verschoon API - Licenses** (`skills/api-licenses`) | `LicensesController` | 13 | Licenses of groups; a license determines which features are available. |
+| **Verschoon API - Licenses** (`skills/api-licenses`) | `LicensesController` | 16 | Licenses of groups; a license determines which features are available. |
 | **Verschoon API - Locations** (`skills/api-locations`) | `LocationsController` | 15 | Locations, for example of a daycare or a family, and the users who have access to them. |
 | **Verschoon API - Message templates** (`skills/api-message-templates`) | `MessageTemplatesController` | 7 | Templates used for messages. |
+| **Verschoon API - Move requests** (`skills/api-move-requests`) | `MoveRequestsController` | 7 | Requests to move a location to a new address. |
 | **Verschoon API - Notifications** (`skills/api-notifications`) | `NotificationsController` | 4 | The notifications of the signed-in user. |
 | **Verschoon API - Orders** (`skills/api-orders`) | `OrdersController` | 6 | Orders. |
 | **Verschoon API - Pail broadcasts** (`skills/api-pail-broadcasts`) | `PailBroadcastsController` | 5 | Send a command to multiple smart pails at once (by pail list, location, group, or all registered pails) and inspect per-pail broadcast delivery status. |
 | **Verschoon API - Pail commands** (`skills/api-pail-commands`) | `PailCommandsController` | 22 | Commands for smart pails. The pail is identified by its device id in the route. A command is sent asynchronously: the API confirms that it was sent, and the pail reports the result separately. These endpoints require the api.commands scope. |
 | **Verschoon API - Pail events** (`skills/api-pail-events`) | `PailEventsController` | 7 | Events reported by or recorded for pails. |
 | **Verschoon API - Pail notification preferences** (`skills/api-pail-notification-preferences`) | `PailNotificationPreferencesController` | 3 | Which notifications the signed-in user wants to receive for a particular pail, and what should happen when the lid changes. |
+| **Verschoon API - Pail requests** (`skills/api-pail-requests`) | `PailRequestsController` | 6 | Requests for a new pail or to swap an existing pail at a location. |
+| **Verschoon API - Pairing requests** (`skills/api-pairing-requests`) | `PairingRequestsController` | 9 | Mutual-consent pairing with a QR code or pairing code to share persons, groups, locations or pails, including access expiry, extension and revocation. |
 | **Verschoon API - Pails** (`skills/api-pails`) | `PailsController` | 15 | Diaper pails, including smart pails, and the users who have access to them. |
 | **Verschoon API - People** (`skills/api-persons`) | `PersonsController` | 8 | People, such as children, caregivers and drivers. |
+| **Verschoon API - Person diapers** (`skills/api-person-diapers`) | `PersonDiapersController` | 7 | Diapers assigned to a person, from the catalog or as a custom entry. |
+| **Verschoon API - Person goals** (`skills/api-person-goals`) | `PersonGoalsController` | 9 | Goals of a person, for example for potty training, with completion and rewards. |
+| **Verschoon API - Pickup overrides** (`skills/api-pickup-overrides`) | `PickupOverridesController` | 7 | The pickup choice of a location for one day (skip or come). |
 | **Verschoon API - Pick-up requests** (`skills/api-pickup-requests`) | `PickupRequestsController` | 7 | Requests to have bags picked up. |
 | **Verschoon API - Product groups** (`skills/api-product-groups`) | `ProductGroupsController` | 7 | Groups of products. |
 | **Verschoon API - Products** (`skills/api-products`) | `ProductsController` | 8 | Products, each belonging to a product group. |
@@ -78,6 +85,6 @@ Each skill has an English `SKILL.md` and a Dutch translation in `SKILL.nl.md`.
 | **Verschoon API - Survey details** (`skills/api-survey-details`) | `SurveyDetailsController` | 6 | The individual answers that belong to a survey result. |
 | **Verschoon API - Survey results** (`skills/api-survey-results`) | `SurveyResultsController` | 6 | Results of surveys. |
 | **Verschoon API - Sync** (`skills/api-sync`) | `SyncController` | 1 | Fetch non-expired synchronization events for the signed-in user after a given sequence id. |
-| **Verschoon API - Trips** (`skills/api-trips`) | `TripsController` | 18 | Collection trips: planning, starting, finishing, cancelling, and managing trip stops. |
-| **Verschoon API - Users** (`skills/api-users`) | `UsersController` | 9 | Verschoon user accounts: inspect your own profile and language preference, and (as Administrator) search, create, update, soft-delete, and restore user accounts. |
+| **Verschoon API - Trips** (`skills/api-trips`) | `TripsController` | 20 | Collection trips: planning, starting, finishing, cancelling, and managing trip stops. |
+| **Verschoon API - Users** (`skills/api-users`) | `UsersController` | 10 | Verschoon user accounts: inspect your own profile and language preference, and (as Administrator) search, create, update, soft-delete, and restore user accounts. |
 | **Verschoon API - Vehicles** (`skills/api-vehicles`) | `VehiclesController` | 7 | Vehicles used for collecting bags. |

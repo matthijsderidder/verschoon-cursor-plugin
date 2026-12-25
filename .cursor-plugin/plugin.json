@@ -1,7 +1,7 @@
 {
   "name": "verschoon",
   "displayName": "Verschoon",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Connect Cursor to Verschoon through the official Verschoon MCP server. Sign in with your Verschoon account to work with your Verschoon data from the agent.",
   "author": {
     "name": "Verschoon",
