@@ -25,11 +25,12 @@ https://verschoon.nl
 
 ## Skills
 
-Each skill has an English `SKILL.md` and a Dutch translation in `SKILL.nl.md`.
+Each skill has an English `SKILL.md` and a Dutch translation in `SKILL.nl.md`. The plugin contains 56 skills: 2 workflow skills and 54 API skills.
 
 ### Workflow skills
 
 - **Verschoon - Link and Migrate Account** (`skills/account-link-and-migrate`): guided, admin-only workflow to create or migrate a Verschoon user account and link it to a person, groups and locations. Read-only until you confirm the proposal.
+- **Verschoon - SmartPail simulator** (`skills/smartpail-simulator`): simulate virtual SmartPails with the `smartpail_*` tools of the Verschoon MCP server, in the environment of the MCP connector: create, power and connect a pail, throw in diapers, move the handle and lid, empty the bag, start the Device Flow authentication, and follow events or webhooks.
 
 ### API skills (54 skills for 55 controllers of Verschoon.Api)
 
