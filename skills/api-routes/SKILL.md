@@ -27,7 +27,7 @@ Routes used for collecting bags.
 | `PUT` | `/Routes/{id}/locations/{locationId}` | `put_routes_by_id_locations_by_location_id` | `id` (path, required), `locationId` (path, required) | `RouteLocationRelationRequest` | Adds a location to this route or changes its position in the route (administrators only). (RouteLocation) |
 | `DELETE` | `/Routes/{id}/locations/{locationId}` | `delete_routes_by_id_locations_by_location_id` | `id` (path, required), `locationId` (path, required) | - | Removes a location from this route (administrators only). (RouteLocation) |
 | `GET` | `/Routes/{id}/vehicles` | `get_routes_by_id_vehicles` | `id` (path, required) | - | The vehicles of this route (RouteVehicle). Deleted vehicles are excluded. |
-| `PUT` | `/Routes/{id}/vehicles/{vehicleId}` | `put_routes_by_id_vehicles_by_vehicle_id` | `id` (path, required), `vehicleId` (path, required) | `OwnerRelationRequest` | Links a vehicle to this route or changes whether the route owns the vehicle (administrators only). (RouteVehicle) |
+| `PUT` | `/Routes/{id}/vehicles/{vehicleId}` | `put_routes_by_id_vehicles_by_vehicle_id` | `id` (path, required), `vehicleId` (path, required) | - | Links a vehicle to this route; does nothing when it is already linked (administrators only). (RouteVehicle) |
 | `DELETE` | `/Routes/{id}/vehicles/{vehicleId}` | `delete_routes_by_id_vehicles_by_vehicle_id` | `id` (path, required), `vehicleId` (path, required) | - | Unlinks a vehicle from this route (administrators only). (RouteVehicle) |
 | `POST` | `/Routes/{id}/restore` | `post_routes_by_id_restore` | `id` (path, required) | - | Restore bring back a deleted route with `POST /Routes/{id}/restore`. |
 

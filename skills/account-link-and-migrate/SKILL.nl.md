@@ -67,7 +67,7 @@ De gekozen of nieuw aangemaakte `Person` wordt gekoppeld via `personId` op `POST
    - **`type`** (optioneel): `Personal` (aanbevolen) / `Business` / `NotSet`.
 4. **Rechtenkaart (`UserGroups` & `PersonGroups`):**
    - **`UserGroups` (`PUT /Groups/{id}/users/{userId}`):** kaart met access-keuzes (`All` [aanbevolen voor eigenaar], `Manager`, `Caregiver`, `Viewer`, `Read`, `Owner`).
-   - **`PersonGroups` (`PUT /Groups/{id}/persons/{personId}`):** toon bestaande `PersonGroups`-koppelingen en bied voor elke ontbrekende persoon (de eigen `Person` en eventuele gezinsleden/kinderen) een kaart met keuzes: `All (eigenaar, isOwner: true)`, `DaycareDefault (isOwner: false)`, `ReadProfile (isOwner: false)` of `Niet koppelen`. *(OpenAPI-enum: `ReadProfile` | `RecordChanges` | `ReadOwnLocationChanges` | `ReadAllChanges` | `ReadReports` | `ManageSharing` | `Owner` | `DaycareDefault` | `All`; `None` is ongeldig.)*
+   - **`PersonGroups` (`PUT /Groups/{id}/persons/{personId}`):** toon bestaande `PersonGroups`-koppelingen en bied voor elke ontbrekende persoon (de eigen `Person` en eventuele gezinsleden/kinderen) een kaart met keuzes: `All (eigenaar)`, `DaycareDefault`, `ReadProfile` of `Niet koppelen`. *(OpenAPI-enum: `ReadProfile` | `RecordChanges` | `ReadOwnLocationChanges` | `ReadAllChanges` | `ReadReports` | `ManageSharing` | `Owner` | `DaycareDefault` | `All`; `None` is ongeldig.)*
 
 ---
 
@@ -83,7 +83,7 @@ De gekozen of nieuw aangemaakte `Person` wordt gekoppeld via `personId` op `POST
    - **`type`** (optioneel): `Family` (aanbevolen) / `Private` / `Care` / `Business`.
 4. **Rechtenkaart (`UserLocations` & `LocationGroups`):**
    - **`UserLocations` (`PUT /Locations/{id}/users/{userId}`):** kaart met access-keuzes (`All` [aanbevolen voor eigen thuislocatie], `Manager`, `Caregiver`, `Viewer`, `Read`).
-   - **`LocationGroups` (`PUT /Groups/{id}/locations/{locationId}`):** kaart met keuzes: `Aan groep koppelen als eigenaar (isOwner: true)` / `Aan groep koppelen zonder eigenaarschap (isOwner: false)` / `Niet aan groep koppelen`.
+   - **`LocationGroups` (`PUT /Groups/{id}/locations/{locationId}`):** kaart met keuzes: `Aan groep koppelen als eigenaar (All)` / `Aan groep koppelen zonder eigenaarschap (Viewer)` / `Niet aan groep koppelen`.
 
 ---
 
@@ -94,8 +94,8 @@ Voordat je ook maar één schrijfactie uitvoert:
   - de omgeving van de actieve Verschoon MCP-server (Staging of Production, indien bekend; elke MCP-server is aan één omgeving gekoppeld),
   - **Stap 1 (`User`):** nieuw aanmaken of bestaand bijwerken, met alle verzamelde OpenAPI-velden (vermeld bij `password` alleen *opgegeven* of *wordt door de API gegenereerd*, nooit het wachtwoord zelf),
   - **Stap 2 (`Person`):** bestaande `Person` (naam + ID) of nieuw aan te maken `Person` (`name`, `birthDay`, `gender`, optionele velden),
-  - **Stap 3 (`UserGroups` & `PersonGroups`):** bestaande of nieuw aan te maken groep, plus alle geplande gebruikers- en persoonskoppelingen en hun exacte access-enums / `isOwner`,
-  - **Stap 4 (`UserLocations` & `LocationGroups`):** bestaande of nieuw aan te maken locatie (incl. adresvelden), `UserLocations`-access en `LocationGroups` (`isOwner`), of *overslaan*.
+  - **Stap 3 (`UserGroups` & `PersonGroups`):** bestaande of nieuw aan te maken groep, plus alle geplande gebruikers- en persoonskoppelingen en hun exacte access-enums,
+  - **Stap 4 (`UserLocations` & `LocationGroups`):** bestaande of nieuw aan te maken locatie (incl. adresvelden), `UserLocations`- en `LocationGroups`-access, of *overslaan*.
 - Toon direct daarna een bevestigingskaart (interactieve keuzekaart of genummerde keuzes) met:
   - **`Uitvoeren`**
   - **`Aanpassen`** (vrije invoer)

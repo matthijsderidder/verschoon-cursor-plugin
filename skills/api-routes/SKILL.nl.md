@@ -27,7 +27,7 @@ Routes die worden gebruikt voor het ophalen van zakken.
 | `PUT` | `/Routes/{id}/locations/{locationId}` | `put_routes_by_id_locations_by_location_id` | `id` (path, verplicht), `locationId` (path, verplicht) | `RouteLocationRelationRequest` | Voeg een locatie toe aan deze route of wijzig de positie in de route (alleen beheerders). |
 | `DELETE` | `/Routes/{id}/locations/{locationId}` | `delete_routes_by_id_locations_by_location_id` | `id` (path, verplicht), `locationId` (path, verplicht) | - | Verwijder een locatie uit deze route (alleen beheerders). |
 | `GET` | `/Routes/{id}/vehicles` | `get_routes_by_id_vehicles` | `id` (path, verplicht) | - | Lijst van voertuigen van deze route (RouteVehicle). |
-| `PUT` | `/Routes/{id}/vehicles/{vehicleId}` | `put_routes_by_id_vehicles_by_vehicle_id` | `id` (path, verplicht), `vehicleId` (path, verplicht) | `OwnerRelationRequest` | Koppel een voertuig aan deze route of wijzig het eigendom (alleen beheerders). |
+| `PUT` | `/Routes/{id}/vehicles/{vehicleId}` | `put_routes_by_id_vehicles_by_vehicle_id` | `id` (path, verplicht), `vehicleId` (path, verplicht) | - | Koppel een voertuig aan deze route; doet niets als de koppeling al bestaat (alleen beheerders). |
 | `DELETE` | `/Routes/{id}/vehicles/{vehicleId}` | `delete_routes_by_id_vehicles_by_vehicle_id` | `id` (path, verplicht), `vehicleId` (path, verplicht) | - | Ontkoppel een voertuig van deze route (alleen beheerders). |
 | `POST` | `/Routes/{id}/restore` | `post_routes_by_id_restore` | `id` (path, verplicht) | - | Herstellen zet een verwijderde route terug met `POST /Routes/{id}/restore`. |
 

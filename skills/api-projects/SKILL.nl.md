@@ -24,7 +24,7 @@ Projecten.
 | `DELETE` | `/Projects/{id}` | `delete_projects_by_id` | `id` (path, verplicht) | - | Verwijderen verwijder een project met `DELETE /Projects/{id}`. Hiervoor heb je verwijderrechten nodig. Als projecten dat ondersteunen, wordt het project alleen als verwijderd gemarkeerd en kun je het later herstellen. |
 | `GET` | `/Projects/Search/{query}` | `get_projects_search_by_query` | `query` (path, verplicht), `includeDeleted` (query), `skip` (query), `take` (query) | - | Zoeken zoek projecten op naam met `GET /Projects/Search/{query}`. |
 | `GET` | `/Projects/{id}/locations` | `get_projects_by_id_locations` | `id` (path, verplicht) | - | Lijst van locaties gekoppeld aan dit project (ProjectLocation) die je mag zien. |
-| `PUT` | `/Projects/{id}/locations/{locationId}` | `put_projects_by_id_locations_by_location_id` | `id` (path, verplicht), `locationId` (path, verplicht) | `OwnerRelationRequest` | Koppel een locatie aan dit project of wijzig het eigendom (alleen beheerders). |
+| `PUT` | `/Projects/{id}/locations/{locationId}` | `put_projects_by_id_locations_by_location_id` | `id` (path, verplicht), `locationId` (path, verplicht) | - | Koppel een locatie aan dit project; doet niets als de koppeling al bestaat (alleen beheerders). |
 | `DELETE` | `/Projects/{id}/locations/{locationId}` | `delete_projects_by_id_locations_by_location_id` | `id` (path, verplicht), `locationId` (path, verplicht) | - | Ontkoppel een locatie van dit project (alleen beheerders). |
 | `POST` | `/Projects/{id}/restore` | `post_projects_by_id_restore` | `id` (path, verplicht) | - | Herstellen zet een verwijderd project terug met `POST /Projects/{id}/restore`. |
 

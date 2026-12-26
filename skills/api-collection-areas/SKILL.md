@@ -25,6 +25,10 @@ The areas in which bags are collected.
 | `GET` | `/CollectionAreas/Search/{query}` | `get_collection_areas_search_by_query` | `query` (path, required), `includeDeleted` (query), `skip` (query), `take` (query) | - | Search find collection areas by name with `GET /CollectionAreas/Search/{query}`. |
 | `POST` | `/CollectionAreas/{id}/restore` | `post_collection_areas_by_id_restore` | `id` (path, required) | - | Restore bring back a deleted collection area with `POST /CollectionAreas/{id}/restore`. |
 
+## Fields
+
+- **municipalityName**: the municipality of the collection area (optional).
+
 ## Usage and safety rules
 
 - **Read-only first:** you may call `GET` endpoints directly to inspect existing data.

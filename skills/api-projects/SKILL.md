@@ -24,7 +24,7 @@ Projects.
 | `DELETE` | `/Projects/{id}` | `delete_projects_by_id` | `id` (path, required) | - | Delete remove a project with `DELETE /Projects/{id}`. You need delete access. Where projects support it, the project is only marked as deleted and can be restored later. |
 | `GET` | `/Projects/Search/{query}` | `get_projects_search_by_query` | `query` (path, required), `includeDeleted` (query), `skip` (query), `take` (query) | - | Search find projects by name with `GET /Projects/Search/{query}`. |
 | `GET` | `/Projects/{id}/locations` | `get_projects_by_id_locations` | `id` (path, required) | - | The locations linked to this project (ProjectLocation) that you are allowed to see. Deleted locations are excluded. |
-| `PUT` | `/Projects/{id}/locations/{locationId}` | `put_projects_by_id_locations_by_location_id` | `id` (path, required), `locationId` (path, required) | `OwnerRelationRequest` | Links a location to this project or changes whether the project owns the location (administrators only). (ProjectLocation) |
+| `PUT` | `/Projects/{id}/locations/{locationId}` | `put_projects_by_id_locations_by_location_id` | `id` (path, required), `locationId` (path, required) | - | Links a location to this project; does nothing when it is already linked (administrators only). (ProjectLocation) |
 | `DELETE` | `/Projects/{id}/locations/{locationId}` | `delete_projects_by_id_locations_by_location_id` | `id` (path, required), `locationId` (path, required) | - | Unlinks a location from this project (administrators only). (ProjectLocation) |
 | `POST` | `/Projects/{id}/restore` | `post_projects_by_id_restore` | `id` (path, required) | - | Restore bring back a deleted project with `POST /Projects/{id}/restore`. |
 

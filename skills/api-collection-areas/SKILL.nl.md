@@ -25,6 +25,10 @@ De gebieden waarin zakken worden opgehaald.
 | `GET` | `/CollectionAreas/Search/{query}` | `get_collection_areas_search_by_query` | `query` (path, verplicht), `includeDeleted` (query), `skip` (query), `take` (query) | - | Zoeken zoek ophaalgebieden op naam met `GET /CollectionAreas/Search/{query}`. |
 | `POST` | `/CollectionAreas/{id}/restore` | `post_collection_areas_by_id_restore` | `id` (path, verplicht) | - | Herstellen zet een verwijderd ophaalgebied terug met `POST /CollectionAreas/{id}/restore`. |
 
+## Velden
+
+- **municipalityName**: de gemeente van het ophaalgebied (optioneel).
+
 ## Gebruik en veiligheidsregels
 
 - **Eerst lezen:** `GET`-endpoints mag je direct aanroepen om gegevens op te halen en te controleren.

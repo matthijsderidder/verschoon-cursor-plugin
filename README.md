@@ -31,7 +31,7 @@ Each skill has an English `SKILL.md` and a Dutch translation in `SKILL.nl.md`.
 
 - **Verschoon - Link and Migrate Account** (`skills/account-link-and-migrate`): guided, admin-only workflow to create or migrate a Verschoon user account and link it to a person, groups and locations. Read-only until you confirm the proposal.
 
-### API skills (53 controllers, 1-on-1 with Verschoon.Api)
+### API skills (54 skills for 55 controllers of Verschoon.Api)
 
 | Skill | Controller | Endpoints | Description |
 |---|---|---|---|
@@ -47,7 +47,7 @@ Each skill has an English `SKILL.md` and a Dutch translation in `SKILL.nl.md`.
 | **Verschoon API - Chat participants** (`skills/api-chat-participants`) | `ChatParticipantsController` | 7 | The people taking part in chat conversations. |
 | **Verschoon API - Collection areas** (`skills/api-collection-areas`) | `CollectionAreasController` | 7 | The areas in which bags are collected. |
 | **Verschoon API - Contact requests** (`skills/api-contact-requests`) | `ContactRequestsController` | 7 | Requests sent through the contact form. |
-| **Verschoon API - Diaper barcodes** (`skills/api-diaper-barcodes`) | `DiaperBarcodesController` | 8 | Barcodes of diapers (for example per pack size or country), each belonging to a diaper. |
+| **Verschoon API - Barcodes and diaper barcodes** (`skills/api-diaper-barcodes`) | `BarcodesController`, `DiaperBarcodesController` | 10 + 6 | Barcodes (EAN/GTIN) of products, product lookups by barcode or name with external providers, and the links of barcodes to diapers (for example per pack size or country). |
 | **Verschoon API - Diaper brands** (`skills/api-diaper-brands`) | `DiaperBrandsController` | 7 | The brands of diapers. |
 | **Verschoon API - Diaper changes** (`skills/api-diaper-changes`) | `DiaperChangesController` | 10 | Registered diaper changes, including their details. |
 | **Verschoon API - Diaper series** (`skills/api-diaper-series`) | `DiaperSeriesController` | 8 | Diaper series, each belonging to a diaper brand and grouping the diapers (sizes) of that series. |
@@ -78,6 +78,7 @@ Each skill has an English `SKILL.md` and a Dutch translation in `SKILL.nl.md`.
 | **Verschoon API - Product groups** (`skills/api-product-groups`) | `ProductGroupsController` | 7 | Groups of products. |
 | **Verschoon API - Products** (`skills/api-products`) | `ProductsController` | 8 | Products, each belonging to a product group. |
 | **Verschoon API - Projects** (`skills/api-projects`) | `ProjectsController` | 10 | Projects. |
+| **Verschoon API - Reports** (`skills/api-reports`) | `ReportsController` | 7 | Reports about persons, pails and locations (for example changes per person, progress, the potty training poster, the bedwetting chart, changes per pail, pail maintenance and the location overview), as data, as a PDF or CSV file, or by email. |
 | **Verschoon API - Routes** (`skills/api-routes`) | `RoutesController` | 13 | Routes used for collecting bags. |
 | **Verschoon API - Share invitations** (`skills/api-share-invitations`) | `ShareInvitationsController` | 6 | Sharing with mutual consent. Instead of adding someone directly, the owner sends an invitation to share a group, location, pail, person or chat conversation, and the invited user accepts or declines it. |
 | **Verschoon API - Slugs** (`skills/api-slugs`) | `SlugsController` | 7 | Slugs: short, readable names used in URLs. |
