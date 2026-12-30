@@ -10,12 +10,13 @@ Public holidays, school holidays and local holidays for the agenda.
 - **Controller:** `CalendarController`
 - **Base route:** `/Calendar`
 - **Scopes & authorization:** `api.read` (`GET`). Available to signed-in users.
+- **A2UI:** MCP tool results may include an A2UI 1.0 representation in `_meta["org.a2ui/ui"]`, in addition to `content` and `structuredContent`. Catalog: [domain catalog](https://mcp.verschoon.nl/a2ui/catalog/domain/v1.json) (Staging: https://mcp.verschoon-test.nl/a2ui/catalog/domain/v1.json). Use `content` or `structuredContent` for the data.
 
 ## Endpoints
 
 | Method | Route | MCP Tool | Parameters | Request Body | Summary |
 |---|---|---|---|---|---|
-| `GET` | `/Calendar/holidays` | `get_calendar_holidays` | `from` (query), `to` (query), `countryCode` (query), `city` (query), `region` (query), `includeSchoolHolidays` (query) | - | Gets the holidays (`PublicHolidayDto`) between two days (inclusive): national holidays of the country, local holidays of the given cities, and optionally school holidays (optionally of one region). |
+| `GET` | `/Calendar/holidays` | `calendar_get_holidays` | `from` (query), `to` (query), `countryCode` (query), `city` (query), `region` (query), `includeSchoolHolidays` (query) | - | Gets the holidays (`PublicHolidayDto`) between two days (inclusive): national holidays of the country, local holidays of the given cities, and optionally school holidays (optionally of one region). |
 
 ## Fields (`PublicHolidayDto`)
 

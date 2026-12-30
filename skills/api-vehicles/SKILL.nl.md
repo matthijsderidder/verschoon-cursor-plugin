@@ -12,18 +12,19 @@ Voertuigen die worden gebruikt voor het ophalen van zakken.
 - **Scopes & autorisatie:** `api.read` (`GET`), `api.write` (`POST`/`PUT`), `api.delete` (`DELETE`). Toegang wordt per record gecontroleerd op basis van je account, rollen en koppelingen met groepen, locaties, emmers en personen; beheerders (Administrators) hebben volledige toegang.
 - **Paginering:** lijst-, zoek- en filter-endpoints accepteren optionele queryparameters `skip` en `take` (standaard 100, maximaal 500; het totaal aantal staat in de `X-Total-Count`-header).
 - **Soft delete & herstellen:** verwijderen markeert een item als verwijderd; gebruik waar ondersteund `includeDeleted=true` om verwijderde items te zien, en het `/restore`-endpoint om een item te herstellen.
+- **A2UI:** MCP-toolresultaten kunnen naast `content` en `structuredContent` een A2UI 1.0-weergave bevatten in `_meta["org.a2ui/ui"]`. Catalogus: [domeincatalogus](https://mcp.verschoon.nl/a2ui/catalog/domain/v1.json) (Staging: https://mcp.verschoon-test.nl/a2ui/catalog/domain/v1.json). Gebruik `content` of `structuredContent` voor de gegevens.
 
 ## Endpoints
 
 | Methode | Route | MCP-tool | Parameters | Request-body | Beschrijving |
 |---|---|---|---|---|---|
-| `GET` | `/Vehicles` | `get_vehicles` | `includeDeleted` (query), `skip` (query), `take` (query) | - | Lijst vraag alle voertuigen op die je mag zien met `GET /Vehicles`. |
-| `POST` | `/Vehicles` | `post_vehicles` | - | `Vehicle` (verplicht: `name`, `bagCapacity`, `type`, `ownership`) | Aanmaken voeg een nieuw voertuig toe met `POST /Vehicles`. |
-| `PUT` | `/Vehicles` | `put_vehicles` | - | `Vehicle` (verplicht: `name`, `bagCapacity`, `type`, `ownership`) | Wijzigen sla wijzigingen aan een bestaand voertuig op met `PUT /Vehicles`. Hiervoor heb je schrijfrechten nodig. |
-| `GET` | `/Vehicles/{id}` | `get_vehicles_by_id` | `id` (path, verplicht), `includeDeleted` (query) | - | Opvragen haal één voertuig op aan de hand van het id met `GET /Vehicles/{id}`. Bestaat het voertuig niet of mag je het niet zien, dan geeft de API 404 terug. |
-| `DELETE` | `/Vehicles/{id}` | `delete_vehicles_by_id` | `id` (path, verplicht) | - | Verwijderen verwijder een voertuig met `DELETE /Vehicles/{id}`. Hiervoor heb je verwijderrechten nodig. Als voertuigen dat ondersteunen, wordt het voertuig alleen als verwijderd gemarkeerd en kun je het later herstellen. |
-| `GET` | `/Vehicles/Search/{query}` | `get_vehicles_search_by_query` | `query` (path, verplicht), `includeDeleted` (query), `skip` (query), `take` (query) | - | Zoeken zoek voertuigen op naam met `GET /Vehicles/Search/{query}`. |
-| `POST` | `/Vehicles/{id}/restore` | `post_vehicles_by_id_restore` | `id` (path, verplicht) | - | Herstellen zet een verwijderd voertuig terug met `POST /Vehicles/{id}/restore`. |
+| `GET` | `/Vehicles` | `vehicles_list` | `includeDeleted` (query), `skip` (query), `take` (query) | - | Lijst vraag alle voertuigen op die je mag zien met `GET /Vehicles`. |
+| `POST` | `/Vehicles` | `vehicles_create` | - | `Vehicle` (verplicht: `name`, `bagCapacity`, `type`, `ownership`) | Aanmaken voeg een nieuw voertuig toe met `POST /Vehicles`. |
+| `PUT` | `/Vehicles` | `vehicles_update` | - | `Vehicle` (verplicht: `name`, `bagCapacity`, `type`, `ownership`) | Wijzigen sla wijzigingen aan een bestaand voertuig op met `PUT /Vehicles`. Hiervoor heb je schrijfrechten nodig. |
+| `GET` | `/Vehicles/{id}` | `vehicles_get` | `id` (path, verplicht), `includeDeleted` (query) | - | Opvragen haal één voertuig op aan de hand van het id met `GET /Vehicles/{id}`. Bestaat het voertuig niet of mag je het niet zien, dan geeft de API 404 terug. |
+| `DELETE` | `/Vehicles/{id}` | `vehicles_delete` | `id` (path, verplicht) | - | Verwijderen verwijder een voertuig met `DELETE /Vehicles/{id}`. Hiervoor heb je verwijderrechten nodig. Als voertuigen dat ondersteunen, wordt het voertuig alleen als verwijderd gemarkeerd en kun je het later herstellen. |
+| `GET` | `/Vehicles/Search/{query}` | `vehicles_search` | `query` (path, verplicht), `includeDeleted` (query), `skip` (query), `take` (query) | - | Zoeken zoek voertuigen op naam met `GET /Vehicles/Search/{query}`. |
+| `POST` | `/Vehicles/{id}/restore` | `vehicles_restore` | `id` (path, verplicht) | - | Herstellen zet een verwijderd voertuig terug met `POST /Vehicles/{id}/restore`. |
 
 ## Gebruik en veiligheidsregels
 

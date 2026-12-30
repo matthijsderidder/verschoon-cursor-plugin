@@ -12,19 +12,20 @@ Afwezigheden die voor een locatie zijn vastgelegd.
 - **Scopes & autorisatie:** `api.read` (`GET`), `api.write` (`POST`/`PUT`), `api.delete` (`DELETE`). Toegang wordt per record gecontroleerd op basis van je account, rollen en koppelingen met groepen, locaties, emmers en personen; beheerders (Administrators) hebben volledige toegang.
 - **Paginering:** lijst-, zoek- en filter-endpoints accepteren optionele queryparameters `skip` en `take` (standaard 100, maximaal 500; het totaal aantal staat in de `X-Total-Count`-header).
 - **Soft delete & herstellen:** verwijderen markeert een item als verwijderd; gebruik waar ondersteund `includeDeleted=true` om verwijderde items te zien, en het `/restore`-endpoint om een item te herstellen.
+- **A2UI:** MCP-toolresultaten kunnen naast `content` en `structuredContent` een A2UI 1.0-weergave bevatten in `_meta["org.a2ui/ui"]`. Catalogus: [domeincatalogus](https://mcp.verschoon.nl/a2ui/catalog/domain/v1.json) (Staging: https://mcp.verschoon-test.nl/a2ui/catalog/domain/v1.json). Gebruik `content` of `structuredContent` voor de gegevens.
 
 ## Endpoints
 
 | Methode | Route | MCP-tool | Parameters | Request-body | Beschrijving |
 |---|---|---|---|---|---|
-| `GET` | `/Absences` | `get_absences` | `includeDeleted` (query), `skip` (query), `take` (query) | - | Lijst vraag alle afwezigheden op die je mag zien met `GET /Absences`. |
-| `POST` | `/Absences` | `post_absences` | - | `Absence` (verplicht: `name`, `locationId`) | Aanmaken voeg een nieuwe afwezigheid toe met `POST /Absences`. |
-| `PUT` | `/Absences` | `put_absences` | - | `Absence` (verplicht: `name`, `locationId`) | Wijzigen sla wijzigingen aan een bestaande afwezigheid op met `PUT /Absences`. Hiervoor heb je schrijfrechten nodig. |
-| `GET` | `/Absences/ByLocation/{locationId}` | `get_absences_by_location_by_location_id` | `locationId` (path, verplicht), `includeDeleted` (query), `skip` (query), `take` (query) | - | Filteren vraag alleen de afwezigheden van een locatie (`GET /Absences/ByLocation/{locationId}`). |
-| `GET` | `/Absences/{id}` | `get_absences_by_id` | `id` (path, verplicht), `includeDeleted` (query) | - | Opvragen haal één afwezigheid op aan de hand van het id met `GET /Absences/{id}`. Bestaat de afwezigheid niet of mag je hem niet zien, dan geeft de API 404 terug. |
-| `DELETE` | `/Absences/{id}` | `delete_absences_by_id` | `id` (path, verplicht) | - | Verwijderen verwijder een afwezigheid met `DELETE /Absences/{id}`. Hiervoor heb je verwijderrechten nodig. Als afwezigheden dat ondersteunen, wordt de afwezigheid alleen als verwijderd gemarkeerd en kun je hem later herstellen. |
-| `GET` | `/Absences/Search/{query}` | `get_absences_search_by_query` | `query` (path, verplicht), `includeDeleted` (query), `skip` (query), `take` (query) | - | Zoeken zoek afwezigheden op naam met `GET /Absences/Search/{query}`. |
-| `POST` | `/Absences/{id}/restore` | `post_absences_by_id_restore` | `id` (path, verplicht) | - | Herstellen zet een verwijderde afwezigheid terug met `POST /Absences/{id}/restore`. |
+| `GET` | `/Absences` | `absences_list` | `includeDeleted` (query), `skip` (query), `take` (query) | - | Lijst vraag alle afwezigheden op die je mag zien met `GET /Absences`. |
+| `POST` | `/Absences` | `absences_create` | - | `Absence` (verplicht: `name`, `locationId`) | Aanmaken voeg een nieuwe afwezigheid toe met `POST /Absences`. |
+| `PUT` | `/Absences` | `absences_update` | - | `Absence` (verplicht: `name`, `locationId`) | Wijzigen sla wijzigingen aan een bestaande afwezigheid op met `PUT /Absences`. Hiervoor heb je schrijfrechten nodig. |
+| `GET` | `/Absences/ByLocation/{locationId}` | `absences_get_by_location` | `locationId` (path, verplicht), `includeDeleted` (query), `skip` (query), `take` (query) | - | Filteren vraag alleen de afwezigheden van een locatie (`GET /Absences/ByLocation/{locationId}`). |
+| `GET` | `/Absences/{id}` | `absences_get` | `id` (path, verplicht), `includeDeleted` (query) | - | Opvragen haal één afwezigheid op aan de hand van het id met `GET /Absences/{id}`. Bestaat de afwezigheid niet of mag je hem niet zien, dan geeft de API 404 terug. |
+| `DELETE` | `/Absences/{id}` | `absences_delete` | `id` (path, verplicht) | - | Verwijderen verwijder een afwezigheid met `DELETE /Absences/{id}`. Hiervoor heb je verwijderrechten nodig. Als afwezigheden dat ondersteunen, wordt de afwezigheid alleen als verwijderd gemarkeerd en kun je hem later herstellen. |
+| `GET` | `/Absences/Search/{query}` | `absences_search` | `query` (path, verplicht), `includeDeleted` (query), `skip` (query), `take` (query) | - | Zoeken zoek afwezigheden op naam met `GET /Absences/Search/{query}`. |
+| `POST` | `/Absences/{id}/restore` | `absences_restore` | `id` (path, verplicht) | - | Herstellen zet een verwijderde afwezigheid terug met `POST /Absences/{id}/restore`. |
 
 ## Gebruik en veiligheidsregels
 

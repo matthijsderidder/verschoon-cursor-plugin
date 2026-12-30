@@ -12,18 +12,21 @@ Aanvragen om deel te nemen.
 - **Scopes & autorisatie:** `api.read` (`GET`), `api.write` (`POST`/`PUT`), `api.delete` (`DELETE`). Toegang wordt per record gecontroleerd op basis van je account, rollen en koppelingen met groepen, locaties, emmers en personen; beheerders (Administrators) hebben volledige toegang.
 - **Paginering:** lijst-, zoek- en filter-endpoints accepteren optionele queryparameters `skip` en `take` (standaard 100, maximaal 500; het totaal aantal staat in de `X-Total-Count`-header).
 - **Soft delete & herstellen:** verwijderen markeert een item als verwijderd; gebruik waar ondersteund `includeDeleted=true` om verwijderde items te zien, en het `/restore`-endpoint om een item te herstellen.
+- **A2UI:** MCP-toolresultaten kunnen naast `content` en `structuredContent` een A2UI 1.0-weergave bevatten in `_meta["org.a2ui/ui"]`. Catalogus: [domeincatalogus](https://mcp.verschoon.nl/a2ui/catalog/domain/v1.json) (Staging: https://mcp.verschoon-test.nl/a2ui/catalog/domain/v1.json). Gebruik `content` of `structuredContent` voor de gegevens.
+- **Postcodes:** Nederlandse postcodes worden compact opgeslagen, zonder spatie en met hoofdletters (bijvoorbeeld `1234AB`). De API en MCP normaliseren postcodes en geven ze terug zoals ze zijn opgeslagen. Gebruik voor weergave aan de gebruiker `1234 AB`.
+- **Nieuwe verzoeken:** `POST /JoinRequests` staat zowel anonieme als ingelogde bezoekers toe een nieuw verzoek in te dienen. Lezen, wijzigen en verwijderen vereist nog steeds toegang. Deze plugin gebruikt MCP met het ingelogde account.
 
 ## Endpoints
 
 | Methode | Route | MCP-tool | Parameters | Request-body | Beschrijving |
 |---|---|---|---|---|---|
-| `GET` | `/JoinRequests` | `get_join_requests` | `includeDeleted` (query), `skip` (query), `take` (query) | - | Lijst vraag alle deelnameaanvragen op die je mag zien met `GET /JoinRequests`. |
-| `POST` | `/JoinRequests` | `post_join_requests` | - | `JoinRequest` (verplicht: `name`, `zipCode`, `addressNumber`, `phoneNumber`, `locationId`) | Aanmaken voeg een nieuwe deelnameaanvraag toe met `POST /JoinRequests`. |
-| `PUT` | `/JoinRequests` | `put_join_requests` | - | `JoinRequest` (verplicht: `name`, `zipCode`, `addressNumber`, `phoneNumber`, `locationId`) | Wijzigen sla wijzigingen aan een bestaande deelnameaanvraag op met `PUT /JoinRequests`. Hiervoor heb je schrijfrechten nodig. |
-| `GET` | `/JoinRequests/{id}` | `get_join_requests_by_id` | `id` (path, verplicht), `includeDeleted` (query) | - | Opvragen haal één deelnameaanvraag op aan de hand van het id met `GET /JoinRequests/{id}`. Bestaat de deelnameaanvraag niet of mag je hem niet zien, dan geeft de API 404 terug. |
-| `DELETE` | `/JoinRequests/{id}` | `delete_join_requests_by_id` | `id` (path, verplicht) | - | Verwijderen verwijder een deelnameaanvraag met `DELETE /JoinRequests/{id}`. Hiervoor heb je verwijderrechten nodig. Als deelnameaanvragen dat ondersteunen, wordt de deelnameaanvraag alleen als verwijderd gemarkeerd en kun je hem later herstellen. |
-| `GET` | `/JoinRequests/Search/{query}` | `get_join_requests_search_by_query` | `query` (path, verplicht), `includeDeleted` (query), `skip` (query), `take` (query) | - | Zoeken zoek deelnameaanvragen op naam met `GET /JoinRequests/Search/{query}`. |
-| `POST` | `/JoinRequests/{id}/restore` | `post_join_requests_by_id_restore` | `id` (path, verplicht) | - | Herstellen zet een verwijderde deelnameaanvraag terug met `POST /JoinRequests/{id}/restore`. |
+| `GET` | `/JoinRequests` | `join_requests_list` | `includeDeleted` (query), `skip` (query), `take` (query) | - | Lijst vraag alle deelnameaanvragen op die je mag zien met `GET /JoinRequests`. |
+| `POST` | `/JoinRequests` | `join_requests_create` | - | `JoinRequest` (verplicht: `name`, `zipCode`, `addressNumber`, `phoneNumber`, `locationId`) | Aanmaken voeg een nieuwe deelnameaanvraag toe met `POST /JoinRequests`. |
+| `PUT` | `/JoinRequests` | `join_requests_update` | - | `JoinRequest` (verplicht: `name`, `zipCode`, `addressNumber`, `phoneNumber`, `locationId`) | Wijzigen sla wijzigingen aan een bestaande deelnameaanvraag op met `PUT /JoinRequests`. Hiervoor heb je schrijfrechten nodig. |
+| `GET` | `/JoinRequests/{id}` | `join_requests_get` | `id` (path, verplicht), `includeDeleted` (query) | - | Opvragen haal één deelnameaanvraag op aan de hand van het id met `GET /JoinRequests/{id}`. Bestaat de deelnameaanvraag niet of mag je hem niet zien, dan geeft de API 404 terug. |
+| `DELETE` | `/JoinRequests/{id}` | `join_requests_delete` | `id` (path, verplicht) | - | Verwijderen verwijder een deelnameaanvraag met `DELETE /JoinRequests/{id}`. Hiervoor heb je verwijderrechten nodig. Als deelnameaanvragen dat ondersteunen, wordt de deelnameaanvraag alleen als verwijderd gemarkeerd en kun je hem later herstellen. |
+| `GET` | `/JoinRequests/Search/{query}` | `join_requests_search` | `query` (path, verplicht), `includeDeleted` (query), `skip` (query), `take` (query) | - | Zoeken zoek deelnameaanvragen op naam met `GET /JoinRequests/Search/{query}`. |
+| `POST` | `/JoinRequests/{id}/restore` | `join_requests_restore` | `id` (path, verplicht) | - | Herstellen zet een verwijderde deelnameaanvraag terug met `POST /JoinRequests/{id}/restore`. |
 
 ## Gebruik en veiligheidsregels
 

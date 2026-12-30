@@ -7,6 +7,8 @@ description: "Werk met Verschoon barcodes (BarcodesController, 10 endpoints) en 
 
 Barcodes (EAN/GTIN) van producten staan in `Barcodes`; een barcode wordt via de relatie `DiaperBarcodes` (`diaperId` + `barcodeId`) aan een luier gekoppeld. Een luier kan meerdere barcodes hebben, bijvoorbeeld per verpakkingsgrootte of land.
 
+- **A2UI:** MCP-toolresultaten kunnen naast `content` en `structuredContent` een A2UI 1.0-weergave bevatten in `_meta["org.a2ui/ui"]`. Catalogus: [domeincatalogus](https://mcp.verschoon.nl/a2ui/catalog/domain/v1.json) (Staging: https://mcp.verschoon-test.nl/a2ui/catalog/domain/v1.json). Gebruik `content` of `structuredContent` voor de gegevens.
+
 ## Barcodes
 
 - **Controller:** `BarcodesController`
@@ -21,16 +23,16 @@ Barcodes (EAN/GTIN) van producten staan in `Barcodes`; een barcode wordt via de 
 
 | Methode | Route | MCP-tool | Parameters | Request-body | Beschrijving |
 |---|---|---|---|---|---|
-| `GET` | `/Barcodes` | `get_barcodes` | `includeDeleted` (query), `skip` (query), `take` (query) | - | Lijst vraag alle barcodes op die je mag zien met `GET /Barcodes`. |
-| `POST` | `/Barcodes` | `post_barcodes` | - | `Barcode` (verplicht: `code`) | Aanmaken voeg een nieuwe barcode toe met `POST /Barcodes`. Koppel deze aan een luier met `POST /DiaperBarcodes`. |
-| `PUT` | `/Barcodes` | `put_barcodes` | - | `Barcode` (verplicht: `id`, `code`) | Wijzigen sla wijzigingen aan een bestaande barcode op met `PUT /Barcodes`. Hiervoor heb je schrijfrechten nodig. `deleted` kan niet worden gewijzigd, en een verwijderde barcode kan pas worden gewijzigd (404) nadat deze is hersteld. |
-| `GET` | `/Barcodes/Lookup/{code}` | `get_barcodes_lookup_by_code` | `code` (path, verplicht) | - | Zoek een product op barcode in Verschoon, de barcodecache en de externe providers (Open Products Facts, UPCitemdb, EAN-Search, Barcode Lookup), met de gekoppelde luier als die er is (`GET /Barcodes/Lookup/{code}`). EAN-8, EAN-13, UPC-A en GTIN-14 worden ondersteund. Geeft een lijst `BarcodeLookupItem` terug, leeg als er niets is gevonden; 400 bij een ongeldige barcode. |
-| `GET` | `/Barcodes/Search` | `get_barcodes_search` | `query` (query, verplicht, 2 tot 128 tekens) | - | Zoek producten op naam of merk in Verschoon en de externe providers, met de gekoppelde luier als die er is (`GET /Barcodes/Search?query=...`). Geeft een lijst `BarcodeLookupItem` terug; 400 bij een ongeldige zoekopdracht. |
-| `GET` | `/Barcodes/ByDiaper/{diaperId}` | `get_barcodes_by_diaper_by_diaper_id` | `diaperId` (path, verplicht), `includeDeleted` (query), `skip` (query), `take` (query) | - | Filteren vraag alleen de barcodes op die aan een luier gekoppeld zijn (`GET /Barcodes/ByDiaper/{diaperId}`). |
-| `GET` | `/Barcodes/Search/{query}` | `get_barcodes_search_by_query` | `query` (path, verplicht), `includeDeleted` (query), `skip` (query), `take` (query) | - | Zoeken zoek barcodes die in Verschoon geregistreerd zijn waarvan de code, naam of het merk de zoektekst bevat met `GET /Barcodes/Search/{query}`. Externe providers worden niet gebruikt. |
-| `GET` | `/Barcodes/{id}` | `get_barcodes_by_id` | `id` (path, verplicht), `includeDeleted` (query) | - | Opvragen haal één barcode op aan de hand van het id met `GET /Barcodes/{id}`. Bestaat de barcode niet of mag je deze niet zien, dan geeft de API 404 terug. |
-| `DELETE` | `/Barcodes/{id}` | `delete_barcodes_by_id` | `id` (path, verplicht) | - | Verwijderen verwijder een barcode met `DELETE /Barcodes/{id}`. Hiervoor heb je verwijderrechten nodig. De barcode wordt alleen als verwijderd gemarkeerd en kan later worden hersteld; de koppelingen met luiers blijven bestaan, maar worden niet meer teruggegeven. |
-| `POST` | `/Barcodes/{id}/restore` | `post_barcodes_by_id_restore` | `id` (path, verplicht) | - | Herstellen zet een verwijderde barcode terug met `POST /Barcodes/{id}/restore`; 409 als dezelfde code opnieuw is geregistreerd. |
+| `GET` | `/Barcodes` | `barcodes_list` | `includeDeleted` (query), `skip` (query), `take` (query) | - | Lijst vraag alle barcodes op die je mag zien met `GET /Barcodes`. |
+| `POST` | `/Barcodes` | `barcodes_create` | - | `Barcode` (verplicht: `code`) | Aanmaken voeg een nieuwe barcode toe met `POST /Barcodes`. Koppel deze aan een luier met `POST /DiaperBarcodes`. |
+| `PUT` | `/Barcodes` | `barcodes_update` | - | `Barcode` (verplicht: `id`, `code`) | Wijzigen sla wijzigingen aan een bestaande barcode op met `PUT /Barcodes`. Hiervoor heb je schrijfrechten nodig. `deleted` kan niet worden gewijzigd, en een verwijderde barcode kan pas worden gewijzigd (404) nadat deze is hersteld. |
+| `GET` | `/Barcodes/Lookup/{code}` | `barcodes_lookup` | `code` (path, verplicht) | - | Zoek een product op barcode in Verschoon, de barcodecache en de externe providers (Open Products Facts, UPCitemdb, EAN-Search, Barcode Lookup), met de gekoppelde luier als die er is (`GET /Barcodes/Lookup/{code}`). EAN-8, EAN-13, UPC-A en GTIN-14 worden ondersteund. Geeft een lijst `BarcodeLookupItem` terug, leeg als er niets is gevonden; 400 bij een ongeldige barcode. |
+| `GET` | `/Barcodes/Search` | `barcodes_lookup_by_name` | `query` (query, verplicht, 2 tot 128 tekens) | - | Zoek producten op naam of merk in Verschoon en de externe providers, met de gekoppelde luier als die er is (`GET /Barcodes/Search?query=...`). Geeft een lijst `BarcodeLookupItem` terug; 400 bij een ongeldige zoekopdracht. |
+| `GET` | `/Barcodes/ByDiaper/{diaperId}` | `barcodes_get_by_diaper` | `diaperId` (path, verplicht), `includeDeleted` (query), `skip` (query), `take` (query) | - | Filteren vraag alleen de barcodes op die aan een luier gekoppeld zijn (`GET /Barcodes/ByDiaper/{diaperId}`). |
+| `GET` | `/Barcodes/Search/{query}` | `barcodes_search` | `query` (path, verplicht), `includeDeleted` (query), `skip` (query), `take` (query) | - | Zoeken zoek barcodes die in Verschoon geregistreerd zijn waarvan de code, naam of het merk de zoektekst bevat met `GET /Barcodes/Search/{query}`. Externe providers worden niet gebruikt. |
+| `GET` | `/Barcodes/{id}` | `barcodes_get` | `id` (path, verplicht), `includeDeleted` (query) | - | Opvragen haal één barcode op aan de hand van het id met `GET /Barcodes/{id}`. Bestaat de barcode niet of mag je deze niet zien, dan geeft de API 404 terug. |
+| `DELETE` | `/Barcodes/{id}` | `barcodes_delete` | `id` (path, verplicht) | - | Verwijderen verwijder een barcode met `DELETE /Barcodes/{id}`. Hiervoor heb je verwijderrechten nodig. De barcode wordt alleen als verwijderd gemarkeerd en kan later worden hersteld; de koppelingen met luiers blijven bestaan, maar worden niet meer teruggegeven. |
+| `POST` | `/Barcodes/{id}/restore` | `barcodes_restore` | `id` (path, verplicht) | - | Herstellen zet een verwijderde barcode terug met `POST /Barcodes/{id}/restore`; 409 als dezelfde code opnieuw is geregistreerd. |
 
 ### Zoekresultaten (`BarcodeLookupItem`)
 
@@ -48,12 +50,12 @@ Barcodes (EAN/GTIN) van producten staan in `Barcodes`; een barcode wordt via de 
 
 | Methode | Route | MCP-tool | Parameters | Request-body | Beschrijving |
 |---|---|---|---|---|---|
-| `GET` | `/DiaperBarcodes` | `get_diaper_barcodes` | `skip` (query), `take` (query) | - | Lijst vraag alle koppelingen tussen luiers en barcodes op die je mag zien, met hun barcode, met `GET /DiaperBarcodes`. Koppelingen van verwijderde luiers of barcodes worden niet meegenomen. |
-| `POST` | `/DiaperBarcodes` | `post_diaper_barcodes` | - | `DiaperBarcode` (verplicht: `diaperId`, `barcodeId`) | Aanmaken koppel een bestaande barcode aan een bestaande luier met `POST /DiaperBarcodes`. Geeft de bestaande koppeling terug als ze al gekoppeld zijn. |
-| `GET` | `/DiaperBarcodes/ByDiaper/{diaperId}` | `get_diaper_barcodes_by_diaper_by_diaper_id` | `diaperId` (path, verplicht), `skip` (query), `take` (query) | - | Filteren vraag alleen de barcodekoppelingen van een luier op (`GET /DiaperBarcodes/ByDiaper/{diaperId}`). |
-| `GET` | `/DiaperBarcodes/ByBarcode/{barcodeId}` | `get_diaper_barcodes_by_barcode_by_barcode_id` | `barcodeId` (path, verplicht), `skip` (query), `take` (query) | - | Filteren vraag alleen de luierkoppelingen van een barcode op (`GET /DiaperBarcodes/ByBarcode/{barcodeId}`). |
-| `GET` | `/DiaperBarcodes/{diaperId}/{barcodeId}` | `get_diaper_barcodes_by_diaper_id_by_barcode_id` | `diaperId` (path, verplicht), `barcodeId` (path, verplicht) | - | Opvragen haal de koppeling tussen een luier en een barcode op met `GET /DiaperBarcodes/{diaperId}/{barcodeId}`; 404 als ze niet gekoppeld zijn of je deze niet mag zien. |
-| `DELETE` | `/DiaperBarcodes/{diaperId}/{barcodeId}` | `delete_diaper_barcodes_by_diaper_id_by_barcode_id` | `diaperId` (path, verplicht), `barcodeId` (path, verplicht) | - | Verwijderen verwijder de koppeling tussen een luier en een barcode met `DELETE /DiaperBarcodes/{diaperId}/{barcodeId}`. De barcode zelf blijft bestaan. Geeft het aantal verwijderde koppelingen terug. |
+| `GET` | `/DiaperBarcodes` | `diaper_barcodes_list` | `skip` (query), `take` (query) | - | Lijst vraag alle koppelingen tussen luiers en barcodes op die je mag zien, met hun barcode, met `GET /DiaperBarcodes`. Koppelingen van verwijderde luiers of barcodes worden niet meegenomen. |
+| `POST` | `/DiaperBarcodes` | `diaper_barcodes_create` | - | `DiaperBarcode` (verplicht: `diaperId`, `barcodeId`) | Aanmaken koppel een bestaande barcode aan een bestaande luier met `POST /DiaperBarcodes`. Geeft de bestaande koppeling terug als ze al gekoppeld zijn. |
+| `GET` | `/DiaperBarcodes/ByDiaper/{diaperId}` | `diaper_barcodes_get_by_diaper` | `diaperId` (path, verplicht), `skip` (query), `take` (query) | - | Filteren vraag alleen de barcodekoppelingen van een luier op (`GET /DiaperBarcodes/ByDiaper/{diaperId}`). |
+| `GET` | `/DiaperBarcodes/ByBarcode/{barcodeId}` | `diaper_barcodes_get_by_barcode` | `barcodeId` (path, verplicht), `skip` (query), `take` (query) | - | Filteren vraag alleen de luierkoppelingen van een barcode op (`GET /DiaperBarcodes/ByBarcode/{barcodeId}`). |
+| `GET` | `/DiaperBarcodes/{diaperId}/{barcodeId}` | `diaper_barcodes_get` | `diaperId` (path, verplicht), `barcodeId` (path, verplicht) | - | Opvragen haal de koppeling tussen een luier en een barcode op met `GET /DiaperBarcodes/{diaperId}/{barcodeId}`; 404 als ze niet gekoppeld zijn of je deze niet mag zien. |
+| `DELETE` | `/DiaperBarcodes/{diaperId}/{barcodeId}` | `diaper_barcodes_delete` | `diaperId` (path, verplicht), `barcodeId` (path, verplicht) | - | Verwijderen verwijder de koppeling tussen een luier en een barcode met `DELETE /DiaperBarcodes/{diaperId}/{barcodeId}`. De barcode zelf blijft bestaan. Geeft het aantal verwijderde koppelingen terug. |
 
 ## Gebruik en veiligheidsregels
 

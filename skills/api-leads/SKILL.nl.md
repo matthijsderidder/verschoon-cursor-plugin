@@ -12,17 +12,18 @@ Leads: bezoeken aan de openbare website met hun bron- en campagnegegevens.
 - **Scopes & autorisatie:** `api.read` (`GET`), `api.write` (`POST`/`PUT`), `api.delete` (`DELETE`). Backofficegegevens: alleen beheerders (Administrators) kunnen deze records zien of wijzigen; andere gebruikers krijgen een lege lijst of 403/404. Toegang wordt per record gecontroleerd op basis van je account, rollen en koppelingen met groepen, locaties, emmers en personen; beheerders (Administrators) hebben volledige toegang.
 - **Paginering:** lijst-, zoek- en filter-endpoints accepteren optionele queryparameters `skip` en `take` (standaard 100, maximaal 500; het totaal aantal staat in de `X-Total-Count`-header).
 - **Soft delete & herstellen:** verwijderen markeert een item als verwijderd; gebruik waar ondersteund `includeDeleted=true` om verwijderde items te zien, en het `/restore`-endpoint om een item te herstellen.
+- **A2UI:** MCP-toolresultaten kunnen naast `content` en `structuredContent` een A2UI 1.0-weergave bevatten in `_meta["org.a2ui/ui"]`. Catalogus: [domeincatalogus](https://mcp.verschoon.nl/a2ui/catalog/domain/v1.json) (Staging: https://mcp.verschoon-test.nl/a2ui/catalog/domain/v1.json). Gebruik `content` of `structuredContent` voor de gegevens.
 
 ## Endpoints
 
 | Methode | Route | MCP-tool | Parameters | Request-body | Beschrijving |
 |---|---|---|---|---|---|
-| `GET` | `/Leads` | `get_leads` | `includeDeleted` (query), `skip` (query), `take` (query) | - | Lijst vraag alle leads op die je mag zien met `GET /Leads`. |
-| `POST` | `/Leads` | `post_leads` | - | `Lead` (verplicht: `url`) | Aanmaken voeg een nieuwe lead toe met `POST /Leads`. |
-| `PUT` | `/Leads` | `put_leads` | - | `Lead` (verplicht: `url`) | Wijzigen sla wijzigingen aan een bestaande lead op met `PUT /Leads`. Hiervoor heb je schrijfrechten nodig. |
-| `GET` | `/Leads/{id}` | `get_leads_by_id` | `id` (path, verplicht), `includeDeleted` (query) | - | Opvragen haal één lead op aan de hand van het id met `GET /Leads/{id}`. Bestaat de lead niet of mag je deze niet zien, dan geeft de API 404 terug. |
-| `DELETE` | `/Leads/{id}` | `delete_leads_by_id` | `id` (path, verplicht) | - | Verwijderen verwijder een lead met `DELETE /Leads/{id}`. Hiervoor heb je verwijderrechten nodig. Als leads dat ondersteunen, wordt de lead alleen als verwijderd gemarkeerd en kun je deze later herstellen. |
-| `POST` | `/Leads/{id}/restore` | `post_leads_by_id_restore` | `id` (path, verplicht) | - | Herstellen zet een verwijderde lead terug met `POST /Leads/{id}/restore`. |
+| `GET` | `/Leads` | `leads_list` | `includeDeleted` (query), `skip` (query), `take` (query) | - | Lijst vraag alle leads op die je mag zien met `GET /Leads`. |
+| `POST` | `/Leads` | `leads_create` | - | `Lead` (verplicht: `url`) | Aanmaken voeg een nieuwe lead toe met `POST /Leads`. |
+| `PUT` | `/Leads` | `leads_update` | - | `Lead` (verplicht: `url`) | Wijzigen sla wijzigingen aan een bestaande lead op met `PUT /Leads`. Hiervoor heb je schrijfrechten nodig. |
+| `GET` | `/Leads/{id}` | `leads_get` | `id` (path, verplicht), `includeDeleted` (query) | - | Opvragen haal één lead op aan de hand van het id met `GET /Leads/{id}`. Bestaat de lead niet of mag je deze niet zien, dan geeft de API 404 terug. |
+| `DELETE` | `/Leads/{id}` | `leads_delete` | `id` (path, verplicht) | - | Verwijderen verwijder een lead met `DELETE /Leads/{id}`. Hiervoor heb je verwijderrechten nodig. Als leads dat ondersteunen, wordt de lead alleen als verwijderd gemarkeerd en kun je deze later herstellen. |
+| `POST` | `/Leads/{id}/restore` | `leads_restore` | `id` (path, verplicht) | - | Herstellen zet een verwijderde lead terug met `POST /Leads/{id}/restore`. |
 
 ## Gebruik en veiligheidsregels
 

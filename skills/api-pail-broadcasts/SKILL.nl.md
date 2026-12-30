@@ -10,16 +10,17 @@ Verstuur een commando naar meerdere slimme emmers tegelijk (per lijst, locatie, 
 - **Controller:** `PailBroadcastsController`
 - **Basisroute:** `/PailBroadcasts`
 - **Scopes & autorisatie:** `api.read` (`GET`), `api.write` (`POST`/`PUT`), `api.commands`. Toegang wordt per record gecontroleerd op basis van je account, rollen en koppelingen met groepen, locaties, emmers en personen; beheerders (Administrators) hebben volledige toegang.
+- **A2UI:** MCP-toolresultaten kunnen naast `content` en `structuredContent` een A2UI 1.0-weergave bevatten in `_meta["org.a2ui/ui"]`. Catalogus: [domeincatalogus](https://mcp.verschoon.nl/a2ui/catalog/domain/v1.json) (Staging: https://mcp.verschoon-test.nl/a2ui/catalog/domain/v1.json). Gebruik `content` of `structuredContent` voor de gegevens.
 
 ## Endpoints
 
 | Methode | Route | MCP-tool | Parameters | Request-body | Beschrijving |
 |---|---|---|---|---|---|
-| `POST` | `/PailBroadcasts/things` | `post_pail_broadcasts_things` | - | `PailBroadcastRequest` | Stuur een commando naar de opgegeven emmers (emmers zonder commandorechten worden overgeslagen). |
-| `POST` | `/PailBroadcasts/locations/{locationId}` | `post_pail_broadcasts_locations_by_location_id` | `locationId` (path, verplicht) | `PailBroadcastRequest` | Stuur een commando naar alle geregistreerde emmers van een locatie. |
-| `POST` | `/PailBroadcasts/groups/{groupId}` | `post_pail_broadcasts_groups_by_group_id` | `groupId` (path, verplicht) | `PailBroadcastRequest` | Stuur een commando naar alle geregistreerde emmers van de locaties in een groep. |
-| `POST` | `/PailBroadcasts/all` | `post_pail_broadcasts_all` | - | `PailBroadcastRequest` | Stuur een commando naar alle geregistreerde emmers (alleen beheerders). |
-| `GET` | `/PailBroadcasts/{broadcastId}` | `get_pail_broadcasts_by_broadcast_id` | `broadcastId` (path, verplicht) | - | Bekijk de status per emmer van een broadcast (alleen zichtbaar voor de maker en beheerders). |
+| `POST` | `/PailBroadcasts/things` | `pail_broadcasts_post_things` | - | `PailBroadcastRequest` | Stuur een commando naar de opgegeven emmers (emmers zonder commandorechten worden overgeslagen). |
+| `POST` | `/PailBroadcasts/locations/{locationId}` | `pail_broadcasts_post_location` | `locationId` (path, verplicht) | `PailBroadcastRequest` | Stuur een commando naar alle geregistreerde emmers van een locatie. |
+| `POST` | `/PailBroadcasts/groups/{groupId}` | `pail_broadcasts_post_group` | `groupId` (path, verplicht) | `PailBroadcastRequest` | Stuur een commando naar alle geregistreerde emmers van de locaties in een groep. |
+| `POST` | `/PailBroadcasts/all` | `pail_broadcasts_post_all` | - | `PailBroadcastRequest` | Stuur een commando naar alle geregistreerde emmers (alleen beheerders). |
+| `GET` | `/PailBroadcasts/{broadcastId}` | `pail_broadcasts_get` | `broadcastId` (path, verplicht) | - | Bekijk de status per emmer van een broadcast (alleen zichtbaar voor de maker en beheerders). |
 
 ## Gebruik en veiligheidsregels
 

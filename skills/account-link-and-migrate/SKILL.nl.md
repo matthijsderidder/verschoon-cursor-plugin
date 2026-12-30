@@ -7,6 +7,8 @@ description: Begeleidt (als admin) stap voor stap het aanmaken of migreren van e
 
 Begeleid het stapsgewijs aanmaken of migreren van een Verschoon-gebruikersaccount (`User`) en het koppelen aan een `Person`, `UserGroups` & `PersonGroups` en locaties (`UserLocations` & `LocationGroups`) via de Verschoon MCP-connector. Antwoord in het Nederlands.
 
+- **Postcodes:** Nederlandse postcodes worden compact opgeslagen, zonder spatie en met hoofdletters (bijvoorbeeld `1234AB`). De API en MCP normaliseren postcodes en geven ze terug zoals ze zijn opgeslagen. Gebruik voor weergave aan de gebruiker `1234 AB`.
+
 ## Voorwaarden en werkwijze
 
 - **Admin-rechten vereist:** voor deze migratie moet je al als Administrator geautoriseerd zijn op de doelomgeving.
@@ -20,13 +22,13 @@ Begeleid het stapsgewijs aanmaken of migreren van een Verschoon-gebruikersaccoun
 
 ## Stap 1 — Gegevens voor `User` (account) verzamelen (kaart)
 
-Exacte OpenAPI-velden voor `POST /Users` (`post_users`) en `PUT /Users/{id}` (`put_users_by_id`):
+Exacte OpenAPI-velden voor `POST /Users` (`users_create`) en `PUT /Users/{id}` (`users_update`):
 
 1. **Identiteit ophalen (kaart, als nog niet meegegeven):**
    - Toon een gestapte kaart (vrije invoer) voor ontbrekende basisvelden:
      - **`email`** (verplicht bij aanmaken; gebruik eventueel herkende suggesties of één voorbeeld/bestaand account + vrije invoer),
      - **Naam (`firstName`, optioneel `middleName`, verplicht `lastName`):** als de gebruiker één volledige naam opgeeft, splits die automatisch in `firstName`, `middleName` (tussenvoegsel, max 16 tekens) en `lastName` en laat de splitsing indien nodig bevestigen op de kaart. *(Voor sjablonen verderop geldt: `FamilyName` = `middleName` + `lastName`, of alleen `lastName`.)*
-2. **Read-only controle:** zodra `email` of naam bekend is, controleer via `GET /Users/Search/{query}` (`get_users_search_by_query`, `includeDeleted: true`) of het account al bestaat.
+2. **Read-only controle:** zodra `email` of naam bekend is, controleer via `GET /Users/Search/{query}` (`users_search`, `includeDeleted: true`) of het account al bestaat.
    - Bestaat het account al, toon dan eerst een kaart met de gevonden match(es) om te kiezen tussen *Bestaand account gebruiken/bijwerken* (`PUT /Users/{id}`) of *Nieuw account aanmaken* (`POST /Users`).
 3. **Overige `User`-velden (gestapte kaart voor alle nog niet meegegeven velden):**
    - **`emailConfirmed`:** `Ja, direct bevestigd (geen mail)` / `Nee, bevestigingsmail sturen`
@@ -43,10 +45,10 @@ Exacte OpenAPI-velden voor `POST /Users` (`post_users`) en `PUT /Users/{id}` (`p
 
 ## Stap 2 — Koppeling met `Person` bepalen (kaart)
 
-1. **Read-only zoeken:** zoek bestaande personen via `GET /Persons/{id}` (`get_persons_by_id`), `GET /Persons/Search/{query}` (`get_persons_search_by_query`, bijv. op voor- of achternaam) en/of `GET /Persons/ByUser/{userId}` (`get_persons_by_user_by_user_id`).
+1. **Read-only zoeken:** zoek bestaande personen via `GET /Persons/{id}` (`persons_get`), `GET /Persons/Search/{query}` (`persons_search`, bijv. op voor- of achternaam) en/of `GET /Persons/ByUser/{userId}` (`persons_get_by_user`).
 2. **Keuzekaart (`Person`):**
    - Toon alle gevonden matches (naam + ID) als opties op een kaart, plus de optie **`Nieuwe Person aanmaken`** (vrije invoer om op een andere naam/ID te zoeken).
-3. **Bij `Nieuwe Person aanmaken` (`POST /Persons`, `post_persons`) — gestapte kaart:**
+3. **Bij `Nieuwe Person aanmaken` (`POST /Persons`, `persons_create`) — gestapte kaart:**
    - **`name`** (verplicht): keuzes `"{firstName} {middleName} {lastName}"`, `"{firstName}"`, met vrije invoer.
    - **`gender`** (verplicht in OpenAPI): `Female` / `Male` / `NotSet`.
    - **`birthDay`** (`date-time`, verplicht in OpenAPI): geef eventuele bekende datum of een voorbeeldoptie met vrije invoer (formaat `JJJJ-MM-DD`).
@@ -58,11 +60,11 @@ De gekozen of nieuw aangemaakte `Person` wordt gekoppeld via `personId` op `POST
 
 ## Stap 3 — Koppeling met `UserGroups` & `PersonGroups` en rechten bepalen (kaart)
 
-1. **Read-only zoeken:** zoek bestaande groepen via `GET /Groups/{id}` (`get_groups_by_id`) of `GET /Groups/Search/{query}` (`get_groups_search_by_query`, bijv. op `FamilyName` of opgegeven naam).
+1. **Read-only zoeken:** zoek bestaande groepen via `GET /Groups/{id}` (`groups_get`) of `GET /Groups/Search/{query}` (`groups_search`, bijv. op `FamilyName` of opgegeven naam).
 2. **Keuzekaart (Groep):**
    - Toon gevonden groepen (naam + ID) als opties op een kaart, plus **`Nieuwe groep aanmaken`** (vrije invoer om op een andere naam/ID te zoeken).
-   - Inspecteer bij een bestaande groep direct read-only `GET /Groups/{id}/users` (`get_groups_by_id_users`) en `GET /Groups/{id}/persons` (`get_groups_by_id_persons`).
-3. **Bij `Nieuwe groep aanmaken` (`POST /Groups`, `post_groups`) — gestapte kaart:**
+   - Inspecteer bij een bestaande groep direct read-only `GET /Groups/{id}/users` (`groups_get_users`) en `GET /Groups/{id}/persons` (`groups_get_persons`).
+3. **Bij `Nieuwe groep aanmaken` (`POST /Groups`, `groups_create`) — gestapte kaart:**
    - **`name`** (verplicht): keuze `"Fam. {FamilyName}"` met vrije invoer.
    - **`type`** (optioneel): `Personal` (aanbevolen) / `Business` / `NotSet`.
 4. **Rechtenkaart (`UserGroups` & `PersonGroups`):**
@@ -73,11 +75,11 @@ De gekozen of nieuw aangemaakte `Person` wordt gekoppeld via `personId` op `POST
 
 ## Stap 4 — Koppeling met locaties (`UserLocations` & `LocationGroups`) en rechten bepalen (kaart)
 
-1. **Read-only zoeken:** zoek bestaande locaties via `GET /Locations/{id}` (`get_locations_by_id`), `GET /Locations/ByZipCode` (`get_locations_by_zip_code` met `zipCode`, `number` en optioneel `addition`), `GET /Locations/Search/{query}` (`get_locations_search_by_query`) en eventueel `GET /Groups/{id}/locations` (`get_groups_by_id_locations`).
+1. **Read-only zoeken:** zoek bestaande locaties via `GET /Locations/{id}` (`locations_get`), `GET /Locations/ByZipCode` (`locations_by_zip_code` met `zipCode`, `number` en optioneel `addition`), `GET /Locations/Search/{query}` (`locations_search`) en eventueel `GET /Groups/{id}/locations` (`groups_get_locations`).
 2. **Keuzekaart (Locatie):**
    - Toon gevonden locaties (naam + adres + ID) als opties op een kaart, plus **`Nieuwe locatie aanmaken`** en **`Geen locatie koppelen (overslaan)`** (vrije invoer om op postcode/huisnummer, naam of ID te zoeken).
-   - Inspecteer bij een bestaande locatie read-only `GET /Locations/{id}/users` (`get_locations_by_id_users`).
-3. **Bij `Nieuwe locatie aanmaken` (`POST /Locations`, `post_locations`) — gestapte kaart:**
+   - Inspecteer bij een bestaande locatie read-only `GET /Locations/{id}/users` (`locations_get_users`).
+3. **Bij `Nieuwe locatie aanmaken` (`POST /Locations`, `locations_create`) — gestapte kaart:**
    - Adresvelden (verplicht: **`addressStreet`**, **`addressNumber`**, **`zipCode`** [min 6 tekens], **`city`**; optioneel **`addressAddition`** — zo mogelijk eerst opzoeken via `GET /Locations/ByZipCode`).
    - **`name`** (verplicht): keuzes `"Huis van Fam. {FamilyName}"`, `"{addressStreet} {addressNumber}{addressAddition}, {city}"`, met vrije invoer.
    - **`type`** (optioneel): `Family` (aanbevolen) / `Private` / `Care` / `Business`.
@@ -107,10 +109,10 @@ Voordat je ook maar één schrijfactie uitvoert:
 ## Stap 6 — Uitvoeren (pas na bevestiging)
 
 Voer de goedgekeurde stappen in volgorde uit:
-1. Maak indien nodig de `Person` aan via `POST /Persons` (`post_persons`).
-2. Maak de `User` aan via `POST /Users` (`post_users`, met `personId`) of werk het bestaande account bij via `PUT /Users/{id}` (`put_users_by_id`).
-3. Maak indien nodig de groep aan via `POST /Groups` (`post_groups`), koppel de `User` via `PUT /Groups/{id}/users/{userId}` (`put_groups_by_id_users_by_user_id`) en koppel ontbrekende personen via `PUT /Groups/{id}/persons/{personId}` (`put_groups_by_id_persons_by_person_id`).
-4. Maak indien nodig de locatie aan via `POST /Locations` (`post_locations`), koppel de `User` via `PUT /Locations/{id}/users/{userId}` (`put_locations_by_id_users_by_user_id`) en koppel indien gewenst de groep via `PUT /Groups/{id}/locations/{locationId}` (`put_groups_by_id_locations_by_location_id`).
+1. Maak indien nodig de `Person` aan via `POST /Persons` (`persons_create`).
+2. Maak de `User` aan via `POST /Users` (`users_create`, met `personId`) of werk het bestaande account bij via `PUT /Users/{id}` (`users_update`).
+3. Maak indien nodig de groep aan via `POST /Groups` (`groups_create`), koppel de `User` via `PUT /Groups/{id}/users/{userId}` (`groups_put_user`) en koppel ontbrekende personen via `PUT /Groups/{id}/persons/{personId}` (`groups_put_person`).
+4. Maak indien nodig de locatie aan via `POST /Locations` (`locations_create`), koppel de `User` via `PUT /Locations/{id}/users/{userId}` (`locations_put_user`) en koppel indien gewenst de groep via `PUT /Groups/{id}/locations/{locationId}` (`groups_put_location`).
 
 ---
 

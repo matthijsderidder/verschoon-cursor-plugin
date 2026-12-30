@@ -11,18 +11,19 @@ Rapporten over personen, luieremmers en locaties, bijvoorbeeld verschoningen per
 - **Basisroute:** `/Reports`
 - **Scopes & autorisatie:** `api.read`. Een rapport bevat alleen personen, luieremmers en locaties die je mag zien; welke rapporten je mag gebruiken hangt ook af van de features van je licenties (bijvoorbeeld `Reports.Person`, `Reports.Pail`, `Reports.Location` en `Reports.Export`).
 - **Geschiedenis:** achtergrondrapporten zijn persoonlijk: de geschiedenis-, download- en verwijder-endpoints geven alleen je eigen rapporten terug. Rapporten worden na een tijd automatisch verwijderd (zie `expires`).
+- **A2UI:** MCP-toolresultaten kunnen naast `content` en `structuredContent` een A2UI 1.0-weergave bevatten in `_meta["org.a2ui/ui"]`. Catalogus: [domeincatalogus](https://mcp.verschoon.nl/a2ui/catalog/domain/v1.json) (Staging: https://mcp.verschoon-test.nl/a2ui/catalog/domain/v1.json). Gebruik `content` of `structuredContent` voor de gegevens.
 
 ## Endpoints
 
 | Methode | Route | MCP-tool | Parameters | Request-body | Beschrijving |
 |---|---|---|---|---|---|
-| `GET` | `/Reports/Capabilities` | `get_reports_capabilities` | `culture` (query) | - | De rapporten, sjablonen, personen, luieremmers en locaties die voor jou beschikbaar zijn. |
-| `POST` | `/Reports/Preview` | `post_reports_preview` | - | `ReportRequest` | Een rapport als gegevens: secties om op een scherm te tonen en een getypeerde payload voor gebruik in een ander systeem. |
-| `POST` | `/Reports/Generate` | `post_reports_generate` | - | `ReportRequest` | Een rapport als bestand (PDF of CSV). Met `async` wordt het rapport op de achtergrond gemaakt: je krijgt een melding wanneer het klaar is en kunt het downloaden uit de geschiedenis. |
-| `POST` | `/Reports/Email` | `post_reports_email` | - | `ReportRequest` | Maakt een rapport op de achtergrond en mailt het als bijlage. Zonder adressen wordt het naar je eigen bevestigde adres gestuurd. |
-| `GET` | `/Reports/History` | `get_reports_history` | - | - | Je achtergrondrapporten, nieuwste eerst. Rapporten worden na een tijd verwijderd; zie `expires`. |
-| `GET` | `/Reports/{id}/Download` | `get_reports_by_id_download` | `id` (path, verplicht) | - | Het bestand van een van je achtergrondrapporten. |
-| `DELETE` | `/Reports/{id}` | `delete_reports_by_id` | `id` (path, verplicht) | - | Verwijdert een van je achtergrondrapporten en het bijbehorende bestand. |
+| `GET` | `/Reports/Capabilities` | `reports_capabilities` | `culture` (query) | - | De rapporten, sjablonen, personen, luieremmers en locaties die voor jou beschikbaar zijn. |
+| `POST` | `/Reports/Preview` | `reports_preview` | - | `ReportRequest` | Een rapport als gegevens: secties om op een scherm te tonen en een getypeerde payload voor gebruik in een ander systeem. |
+| `POST` | `/Reports/Generate` | `reports_generate` | - | `ReportRequest` | Een rapport als bestand (PDF of CSV). Met `async` wordt het rapport op de achtergrond gemaakt: je krijgt een melding wanneer het klaar is en kunt het downloaden uit de geschiedenis. |
+| `POST` | `/Reports/Email` | `reports_email` | - | `ReportRequest` | Maakt een rapport op de achtergrond en mailt het als bijlage. Zonder adressen wordt het naar je eigen bevestigde adres gestuurd. |
+| `GET` | `/Reports/History` | `reports_history` | - | - | Je achtergrondrapporten, nieuwste eerst. Rapporten worden na een tijd verwijderd; zie `expires`. |
+| `GET` | `/Reports/{id}/Download` | `reports_download` | `id` (path, verplicht) | - | Het bestand van een van je achtergrondrapporten. |
+| `DELETE` | `/Reports/{id}` | `reports_delete` | `id` (path, verplicht) | - | Verwijdert een van je achtergrondrapporten en het bijbehorende bestand. |
 
 ## Request (`ReportRequest`)
 

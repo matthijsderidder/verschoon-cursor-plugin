@@ -12,20 +12,21 @@ Goals of a person, for example for potty training, with completion and rewards.
 - **Scopes & authorization:** `api.read` (`GET`), `api.write` (`POST`/`PUT`), `api.delete` (`DELETE`). Access is checked per record based on your account, roles, and links to groups, locations, pails, and people; Administrators have full access.
 - **Paging:** list/search/filter endpoints accept optional `skip` and `take` query parameters (default 100, max 500; total count returned in `X-Total-Count`).
 - **Soft delete & restore:** deleting marks an item as deleted; pass `includeDeleted=true` where supported to include deleted items, and use the `/restore` endpoint to bring one back.
+- **A2UI:** MCP tool results may include an A2UI 1.0 representation in `_meta["org.a2ui/ui"]`, in addition to `content` and `structuredContent`. Catalog: [domain catalog](https://mcp.verschoon.nl/a2ui/catalog/domain/v1.json) (Staging: https://mcp.verschoon-test.nl/a2ui/catalog/domain/v1.json). Use `content` or `structuredContent` for the data.
 
 ## Endpoints
 
 | Method | Route | MCP Tool | Parameters | Request Body | Summary |
 |---|---|---|---|---|---|
-| `GET` | `/PersonGoals` | `get_person_goals` | `includeDeleted` (query), `skip` (query), `take` (query) | - | Goals you are allowed to see. |
-| `POST` | `/PersonGoals` | `post_person_goals` | - | `PersonGoal` (required: `personId`, `title`) | Creates a goal for a person (requires write access to the person). `startedAt` defaults to now. |
-| `PUT` | `/PersonGoals` | `put_person_goals` | - | `PersonGoal` (required: `personId`, `title`) | Updates a goal (requires write access to the person). |
-| `GET` | `/PersonGoals/ByPerson/{personId}` | `get_person_goals_by_person_by_person_id` | `personId` (path, required), `includeDeleted` (query), `skip` (query), `take` (query) | - | Goals of a person that you are allowed to see. |
-| `GET` | `/PersonGoals/{id}` | `get_person_goals_by_id` | `id` (path, required), `includeDeleted` (query) | - | Get fetch a single goal by its id with `GET /PersonGoals/{id}`. If the goal does not exist or you may not see it, the API returns 404. |
-| `DELETE` | `/PersonGoals/{id}` | `delete_person_goals_by_id` | `id` (path, required) | - | Deletes a goal (soft delete; requires write access to the person). |
-| `POST` | `/PersonGoals/{id}/complete` | `post_person_goals_by_id_complete` | `id` (path, required), `completed` (query) | - | Marks a goal as completed (now), or as not completed; the latter also clears the claimed reward. Requires write access to the person. |
-| `POST` | `/PersonGoals/{id}/claim-reward` | `post_person_goals_by_id_claim_reward` | `id` (path, required), `claimed` (query) | - | Marks the reward of a completed goal as given (now), or as not given. Requires write access to the person. |
-| `POST` | `/PersonGoals/{id}/restore` | `post_person_goals_by_id_restore` | `id` (path, required) | - | Restore bring back a deleted goal with `POST /PersonGoals/{id}/restore`. |
+| `GET` | `/PersonGoals` | `person_goals_list` | `includeDeleted` (query), `skip` (query), `take` (query) | - | Goals you are allowed to see. |
+| `POST` | `/PersonGoals` | `person_goals_create` | - | `PersonGoal` (required: `personId`, `title`) | Creates a goal for a person (requires write access to the person). `startedAt` defaults to now. |
+| `PUT` | `/PersonGoals` | `person_goals_update` | - | `PersonGoal` (required: `personId`, `title`) | Updates a goal (requires write access to the person). |
+| `GET` | `/PersonGoals/ByPerson/{personId}` | `person_goals_get_by_person` | `personId` (path, required), `includeDeleted` (query), `skip` (query), `take` (query) | - | Goals of a person that you are allowed to see. |
+| `GET` | `/PersonGoals/{id}` | `person_goals_get` | `id` (path, required), `includeDeleted` (query) | - | Get fetch a single goal by its id with `GET /PersonGoals/{id}`. If the goal does not exist or you may not see it, the API returns 404. |
+| `DELETE` | `/PersonGoals/{id}` | `person_goals_delete` | `id` (path, required) | - | Deletes a goal (soft delete; requires write access to the person). |
+| `POST` | `/PersonGoals/{id}/complete` | `person_goals_complete` | `id` (path, required), `completed` (query) | - | Marks a goal as completed (now), or as not completed; the latter also clears the claimed reward. Requires write access to the person. |
+| `POST` | `/PersonGoals/{id}/claim-reward` | `person_goals_claim_reward` | `id` (path, required), `claimed` (query) | - | Marks the reward of a completed goal as given (now), or as not given. Requires write access to the person. |
+| `POST` | `/PersonGoals/{id}/restore` | `person_goals_restore` | `id` (path, required) | - | Restore bring back a deleted goal with `POST /PersonGoals/{id}/restore`. |
 
 ## Fields (`PersonGoal`)
 

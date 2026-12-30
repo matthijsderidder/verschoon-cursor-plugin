@@ -11,12 +11,13 @@ Haal nog niet verlopen synchronisatiegebeurtenissen op voor de ingelogde gebruik
 - **Basisroute:** `/Sync`
 - **Scopes & autorisatie:** `api.read` (`GET`). Toegang wordt per record gecontroleerd op basis van je account, rollen en koppelingen met groepen, locaties, emmers en personen; beheerders (Administrators) hebben volledige toegang.
 - **Paginering:** lijst-, zoek- en filter-endpoints accepteren optionele queryparameters `skip` en `take` (standaard 100, maximaal 500; het totaal aantal staat in de `X-Total-Count`-header).
+- **A2UI:** MCP-toolresultaten kunnen naast `content` en `structuredContent` een A2UI 1.0-weergave bevatten in `_meta["org.a2ui/ui"]`. Catalogus: [domeincatalogus](https://mcp.verschoon.nl/a2ui/catalog/domain/v1.json) (Staging: https://mcp.verschoon-test.nl/a2ui/catalog/domain/v1.json). Gebruik `content` of `structuredContent` voor de gegevens.
 
 ## Endpoints
 
 | Methode | Route | MCP-tool | Parameters | Request-body | Beschrijving |
 |---|---|---|---|---|---|
-| `GET` | `/Sync` | `get_sync` | `after` (query), `take` (query) | - | Haal nog niet verlopen synchronisatiegebeurtenissen op voor de ingelogde gebruiker na het opgegeven volgnummer (`after`). |
+| `GET` | `/Sync` | `sync_get_events` | `after` (query), `take` (query) | - | Haal nog niet verlopen synchronisatiegebeurtenissen op voor de ingelogde gebruiker na het opgegeven volgnummer (`after`). |
 
 ## Gebruik en veiligheidsregels
 

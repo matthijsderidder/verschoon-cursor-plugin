@@ -11,18 +11,19 @@ Reports about persons, pails and locations, for example changes per person (`per
 - **Base route:** `/Reports`
 - **Scopes & authorization:** `api.read`. A report only contains persons, pails and locations you are allowed to see; which reports you may use also depends on the features of your licenses (for example `Reports.Person`, `Reports.Pail`, `Reports.Location` and `Reports.Export`).
 - **History:** background reports are personal: the history, download and delete endpoints only return your own reports. Reports are removed automatically after a while (see `expires`).
+- **A2UI:** MCP tool results may include an A2UI 1.0 representation in `_meta["org.a2ui/ui"]`, in addition to `content` and `structuredContent`. Catalog: [domain catalog](https://mcp.verschoon.nl/a2ui/catalog/domain/v1.json) (Staging: https://mcp.verschoon-test.nl/a2ui/catalog/domain/v1.json). Use `content` or `structuredContent` for the data.
 
 ## Endpoints
 
 | Method | Route | MCP Tool | Parameters | Request Body | Summary |
 |---|---|---|---|---|---|
-| `GET` | `/Reports/Capabilities` | `get_reports_capabilities` | `culture` (query) | - | The reports, templates, persons, pails and locations that are available to you. |
-| `POST` | `/Reports/Preview` | `post_reports_preview` | - | `ReportRequest` | A report as data: sections to show on a screen and a typed payload for use in another system. |
-| `POST` | `/Reports/Generate` | `post_reports_generate` | - | `ReportRequest` | A report as a file (PDF or CSV). With `async` the report is made in the background: you get a notification when it is ready and can download it from the history. |
-| `POST` | `/Reports/Email` | `post_reports_email` | - | `ReportRequest` | Makes a report in the background and emails it as an attachment. Without addresses it is sent to your own confirmed address. |
-| `GET` | `/Reports/History` | `get_reports_history` | - | - | Your background reports, newest first. Reports are removed after a while; see `expires`. |
-| `GET` | `/Reports/{id}/Download` | `get_reports_by_id_download` | `id` (path, required) | - | The file of one of your background reports. |
-| `DELETE` | `/Reports/{id}` | `delete_reports_by_id` | `id` (path, required) | - | Deletes one of your background reports and its file. |
+| `GET` | `/Reports/Capabilities` | `reports_capabilities` | `culture` (query) | - | The reports, templates, persons, pails and locations that are available to you. |
+| `POST` | `/Reports/Preview` | `reports_preview` | - | `ReportRequest` | A report as data: sections to show on a screen and a typed payload for use in another system. |
+| `POST` | `/Reports/Generate` | `reports_generate` | - | `ReportRequest` | A report as a file (PDF or CSV). With `async` the report is made in the background: you get a notification when it is ready and can download it from the history. |
+| `POST` | `/Reports/Email` | `reports_email` | - | `ReportRequest` | Makes a report in the background and emails it as an attachment. Without addresses it is sent to your own confirmed address. |
+| `GET` | `/Reports/History` | `reports_history` | - | - | Your background reports, newest first. Reports are removed after a while; see `expires`. |
+| `GET` | `/Reports/{id}/Download` | `reports_download` | `id` (path, required) | - | The file of one of your background reports. |
+| `DELETE` | `/Reports/{id}` | `reports_delete` | `id` (path, required) | - | Deletes one of your background reports and its file. |
 
 ## Request (`ReportRequest`)
 

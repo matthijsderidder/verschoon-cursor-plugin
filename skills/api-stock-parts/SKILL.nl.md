@@ -12,18 +12,19 @@ Onderdelen die op voorraad liggen.
 - **Scopes & autorisatie:** `api.read` (`GET`), `api.write` (`POST`/`PUT`), `api.delete` (`DELETE`). Toegang wordt per record gecontroleerd op basis van je account, rollen en koppelingen met groepen, locaties, emmers en personen; beheerders (Administrators) hebben volledige toegang.
 - **Paginering:** lijst-, zoek- en filter-endpoints accepteren optionele queryparameters `skip` en `take` (standaard 100, maximaal 500; het totaal aantal staat in de `X-Total-Count`-header).
 - **Soft delete & herstellen:** verwijderen markeert een item als verwijderd; gebruik waar ondersteund `includeDeleted=true` om verwijderde items te zien, en het `/restore`-endpoint om een item te herstellen.
+- **A2UI:** MCP-toolresultaten kunnen naast `content` en `structuredContent` een A2UI 1.0-weergave bevatten in `_meta["org.a2ui/ui"]`. Catalogus: [domeincatalogus](https://mcp.verschoon.nl/a2ui/catalog/domain/v1.json) (Staging: https://mcp.verschoon-test.nl/a2ui/catalog/domain/v1.json). Gebruik `content` of `structuredContent` voor de gegevens.
 
 ## Endpoints
 
 | Methode | Route | MCP-tool | Parameters | Request-body | Beschrijving |
 |---|---|---|---|---|---|
-| `GET` | `/StockParts/{id}` | `get_stock_parts_by_id` | `id` (path, verplicht), `includeDeleted` (query) | - | Opvragen haal één voorraadonderdeel op aan de hand van het id met `GET /StockParts/{id}`. Bestaat het voorraadonderdeel niet of mag je het niet zien, dan geeft de API 404 terug. |
-| `DELETE` | `/StockParts/{id}` | `delete_stock_parts_by_id` | `id` (path, verplicht) | - | Verwijderen verwijder een voorraadonderdeel met `DELETE /StockParts/{id}`. Hiervoor heb je verwijderrechten nodig. Als voorraadonderdelen dat ondersteunen, wordt het voorraadonderdeel alleen als verwijderd gemarkeerd en kun je het later herstellen. |
-| `GET` | `/StockParts/Search/{query}` | `get_stock_parts_search_by_query` | `query` (path, verplicht), `includeDeleted` (query), `skip` (query), `take` (query) | - | Zoeken zoek voorraadonderdelen op naam met `GET /StockParts/Search/{query}`. |
-| `POST` | `/StockParts` | `post_stock_parts` | - | `StockPart` (verplicht: `name`, `size`, `baseColor`, `accentColor`, `footColor`, `count`) | Aanmaken voeg een nieuw voorraadonderdeel toe met `POST /StockParts`. |
-| `PUT` | `/StockParts` | `put_stock_parts` | - | `StockPart` (verplicht: `name`, `size`, `baseColor`, `accentColor`, `footColor`, `count`) | Wijzigen sla wijzigingen aan een bestaand voorraadonderdeel op met `PUT /StockParts`. Hiervoor heb je schrijfrechten nodig. |
-| `GET` | `/StockParts` | `get_stock_parts` | `includeDeleted` (query), `skip` (query), `take` (query) | - | Lijst vraag alle voorraadonderdelen op die je mag zien met `GET /StockParts`. |
-| `POST` | `/StockParts/{id}/restore` | `post_stock_parts_by_id_restore` | `id` (path, verplicht) | - | Herstellen zet een verwijderd voorraadonderdeel terug met `POST /StockParts/{id}/restore`. |
+| `GET` | `/StockParts/{id}` | `stock_parts_get` | `id` (path, verplicht), `includeDeleted` (query) | - | Opvragen haal één voorraadonderdeel op aan de hand van het id met `GET /StockParts/{id}`. Bestaat het voorraadonderdeel niet of mag je het niet zien, dan geeft de API 404 terug. |
+| `DELETE` | `/StockParts/{id}` | `stock_parts_delete` | `id` (path, verplicht) | - | Verwijderen verwijder een voorraadonderdeel met `DELETE /StockParts/{id}`. Hiervoor heb je verwijderrechten nodig. Als voorraadonderdelen dat ondersteunen, wordt het voorraadonderdeel alleen als verwijderd gemarkeerd en kun je het later herstellen. |
+| `GET` | `/StockParts/Search/{query}` | `stock_parts_search` | `query` (path, verplicht), `includeDeleted` (query), `skip` (query), `take` (query) | - | Zoeken zoek voorraadonderdelen op naam met `GET /StockParts/Search/{query}`. |
+| `POST` | `/StockParts` | `stock_parts_create` | - | `StockPart` (verplicht: `name`, `size`, `baseColor`, `accentColor`, `footColor`, `count`) | Aanmaken voeg een nieuw voorraadonderdeel toe met `POST /StockParts`. |
+| `PUT` | `/StockParts` | `stock_parts_update` | - | `StockPart` (verplicht: `name`, `size`, `baseColor`, `accentColor`, `footColor`, `count`) | Wijzigen sla wijzigingen aan een bestaand voorraadonderdeel op met `PUT /StockParts`. Hiervoor heb je schrijfrechten nodig. |
+| `GET` | `/StockParts` | `stock_parts_list` | `includeDeleted` (query), `skip` (query), `take` (query) | - | Lijst vraag alle voorraadonderdelen op die je mag zien met `GET /StockParts`. |
+| `POST` | `/StockParts/{id}/restore` | `stock_parts_restore` | `id` (path, verplicht) | - | Herstellen zet een verwijderd voorraadonderdeel terug met `POST /StockParts/{id}/restore`. |
 
 ## Gebruik en veiligheidsregels
 

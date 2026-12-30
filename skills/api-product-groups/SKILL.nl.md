@@ -12,18 +12,19 @@ Groepen van producten.
 - **Scopes & autorisatie:** `api.read` (`GET`), `api.write` (`POST`/`PUT`), `api.delete` (`DELETE`). Toegang wordt per record gecontroleerd op basis van je account, rollen en koppelingen met groepen, locaties, emmers en personen; beheerders (Administrators) hebben volledige toegang.
 - **Paginering:** lijst-, zoek- en filter-endpoints accepteren optionele queryparameters `skip` en `take` (standaard 100, maximaal 500; het totaal aantal staat in de `X-Total-Count`-header).
 - **Soft delete & herstellen:** verwijderen markeert een item als verwijderd; gebruik waar ondersteund `includeDeleted=true` om verwijderde items te zien, en het `/restore`-endpoint om een item te herstellen.
+- **A2UI:** MCP-toolresultaten kunnen naast `content` en `structuredContent` een A2UI 1.0-weergave bevatten in `_meta["org.a2ui/ui"]`. Catalogus: [domeincatalogus](https://mcp.verschoon.nl/a2ui/catalog/domain/v1.json) (Staging: https://mcp.verschoon-test.nl/a2ui/catalog/domain/v1.json). Gebruik `content` of `structuredContent` voor de gegevens.
 
 ## Endpoints
 
 | Methode | Route | MCP-tool | Parameters | Request-body | Beschrijving |
 |---|---|---|---|---|---|
-| `GET` | `/ProductGroups` | `get_product_groups` | `includeDeleted` (query), `skip` (query), `take` (query) | - | Lijst vraag alle productgroepen op die je mag zien met `GET /ProductGroups`. |
-| `POST` | `/ProductGroups` | `post_product_groups` | - | `ProductGroup` (verplicht: `name`) | Aanmaken voeg een nieuwe productgroep toe met `POST /ProductGroups`. |
-| `PUT` | `/ProductGroups` | `put_product_groups` | - | `ProductGroup` (verplicht: `name`) | Wijzigen sla wijzigingen aan een bestaande productgroep op met `PUT /ProductGroups`. Hiervoor heb je schrijfrechten nodig. |
-| `GET` | `/ProductGroups/{id}` | `get_product_groups_by_id` | `id` (path, verplicht), `includeDeleted` (query) | - | Opvragen haal één productgroep op aan de hand van het id met `GET /ProductGroups/{id}`. Bestaat de productgroep niet of mag je hem niet zien, dan geeft de API 404 terug. |
-| `DELETE` | `/ProductGroups/{id}` | `delete_product_groups_by_id` | `id` (path, verplicht) | - | Verwijderen verwijder een productgroep met `DELETE /ProductGroups/{id}`. Hiervoor heb je verwijderrechten nodig. Als productgroepen dat ondersteunen, wordt de productgroep alleen als verwijderd gemarkeerd en kun je hem later herstellen. |
-| `GET` | `/ProductGroups/Search/{query}` | `get_product_groups_search_by_query` | `query` (path, verplicht), `includeDeleted` (query), `skip` (query), `take` (query) | - | Zoeken zoek productgroepen op naam met `GET /ProductGroups/Search/{query}`. |
-| `POST` | `/ProductGroups/{id}/restore` | `post_product_groups_by_id_restore` | `id` (path, verplicht) | - | Herstellen zet een verwijderde productgroep terug met `POST /ProductGroups/{id}/restore`. |
+| `GET` | `/ProductGroups` | `product_groups_list` | `includeDeleted` (query), `skip` (query), `take` (query) | - | Lijst vraag alle productgroepen op die je mag zien met `GET /ProductGroups`. |
+| `POST` | `/ProductGroups` | `product_groups_create` | - | `ProductGroup` (verplicht: `name`) | Aanmaken voeg een nieuwe productgroep toe met `POST /ProductGroups`. |
+| `PUT` | `/ProductGroups` | `product_groups_update` | - | `ProductGroup` (verplicht: `name`) | Wijzigen sla wijzigingen aan een bestaande productgroep op met `PUT /ProductGroups`. Hiervoor heb je schrijfrechten nodig. |
+| `GET` | `/ProductGroups/{id}` | `product_groups_get` | `id` (path, verplicht), `includeDeleted` (query) | - | Opvragen haal één productgroep op aan de hand van het id met `GET /ProductGroups/{id}`. Bestaat de productgroep niet of mag je hem niet zien, dan geeft de API 404 terug. |
+| `DELETE` | `/ProductGroups/{id}` | `product_groups_delete` | `id` (path, verplicht) | - | Verwijderen verwijder een productgroep met `DELETE /ProductGroups/{id}`. Hiervoor heb je verwijderrechten nodig. Als productgroepen dat ondersteunen, wordt de productgroep alleen als verwijderd gemarkeerd en kun je hem later herstellen. |
+| `GET` | `/ProductGroups/Search/{query}` | `product_groups_search` | `query` (path, verplicht), `includeDeleted` (query), `skip` (query), `take` (query) | - | Zoeken zoek productgroepen op naam met `GET /ProductGroups/Search/{query}`. |
+| `POST` | `/ProductGroups/{id}/restore` | `product_groups_restore` | `id` (path, verplicht) | - | Herstellen zet een verwijderde productgroep terug met `POST /ProductGroups/{id}/restore`. |
 
 ## Gebruik en veiligheidsregels
 

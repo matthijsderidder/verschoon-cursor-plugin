@@ -11,12 +11,13 @@ Fetch non-expired synchronization events for the signed-in user after a given se
 - **Base route:** `/Sync`
 - **Scopes & authorization:** `api.read` (`GET`). Access is checked per record based on your account, roles, and links to groups, locations, pails, and people; Administrators have full access.
 - **Paging:** list/search/filter endpoints accept optional `skip` and `take` query parameters (default 100, max 500; total count returned in `X-Total-Count`).
+- **A2UI:** MCP tool results may include an A2UI 1.0 representation in `_meta["org.a2ui/ui"]`, in addition to `content` and `structuredContent`. Catalog: [domain catalog](https://mcp.verschoon.nl/a2ui/catalog/domain/v1.json) (Staging: https://mcp.verschoon-test.nl/a2ui/catalog/domain/v1.json). Use `content` or `structuredContent` for the data.
 
 ## Endpoints
 
 | Method | Route | MCP Tool | Parameters | Request Body | Summary |
 |---|---|---|---|---|---|
-| `GET` | `/Sync` | `get_sync` | `after` (query), `take` (query) | - | Returns non-expired synchronization events for the signed-in user with sequence id greater than after. |
+| `GET` | `/Sync` | `sync_get_events` | `after` (query), `take` (query) | - | Returns non-expired synchronization events for the signed-in user with sequence id greater than after. |
 
 ## Usage and safety rules
 

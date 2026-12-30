@@ -10,12 +10,13 @@ Feestdagen, schoolvakanties en lokale feestdagen voor de agenda.
 - **Controller:** `CalendarController`
 - **Basisroute:** `/Calendar`
 - **Scopes & autorisatie:** `api.read` (`GET`). Beschikbaar voor ingelogde gebruikers.
+- **A2UI:** MCP-toolresultaten kunnen naast `content` en `structuredContent` een A2UI 1.0-weergave bevatten in `_meta["org.a2ui/ui"]`. Catalogus: [domeincatalogus](https://mcp.verschoon.nl/a2ui/catalog/domain/v1.json) (Staging: https://mcp.verschoon-test.nl/a2ui/catalog/domain/v1.json). Gebruik `content` of `structuredContent` voor de gegevens.
 
 ## Endpoints
 
 | Methode | Route | MCP-tool | Parameters | Request-body | Beschrijving |
 |---|---|---|---|---|---|
-| `GET` | `/Calendar/holidays` | `get_calendar_holidays` | `from` (query), `to` (query), `countryCode` (query), `city` (query), `region` (query), `includeSchoolHolidays` (query) | - | Haalt de feestdagen (`PublicHolidayDto`) op tussen twee dagen (inclusief): nationale feestdagen van het land, lokale feestdagen van de opgegeven plaatsen en optioneel schoolvakanties (optioneel van één regio). |
+| `GET` | `/Calendar/holidays` | `calendar_get_holidays` | `from` (query), `to` (query), `countryCode` (query), `city` (query), `region` (query), `includeSchoolHolidays` (query) | - | Haalt de feestdagen (`PublicHolidayDto`) op tussen twee dagen (inclusief): nationale feestdagen van het land, lokale feestdagen van de opgegeven plaatsen en optioneel schoolvakanties (optioneel van één regio). |
 
 ## Velden (`PublicHolidayDto`)
 

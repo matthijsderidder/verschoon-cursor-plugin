@@ -20,6 +20,13 @@ This plugin connects Cursor to the [Verschoon](https://verschoon.nl) platform th
 
 No secrets are stored in this repository.
 
+## Changes in v1.6.0
+
+- Synchronized the API skills with the current OpenAPI document. MCP tool names now follow the stable API operation IDs, for example `locations_create` for creating a location.
+- Documented the A2UI 1.0 output that MCP tool results may include in `_meta["org.a2ui/ui"]`. The domain catalog is available at [https://mcp.verschoon.nl/a2ui/catalog/domain/v1.json](https://mcp.verschoon.nl/a2ui/catalog/domain/v1.json) (Staging: https://mcp.verschoon-test.nl/a2ui/catalog/domain/v1.json).
+- Documented compact postcodes (for example `1234AB`): the API and MCP return them as stored.
+- Documented new join, pickup and contact requests, which visitors may submit without signing in; this plugin still uses the signed-in MCP account.
+
 ## Support
 https://verschoon.nl
 

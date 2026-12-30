@@ -10,14 +10,15 @@ Welke meldingen de ingelogde gebruiker voor een bepaalde emmer wil ontvangen, en
 - **Controller:** `PailNotificationPreferencesController`
 - **Basisroute:** `/Pails/{pailId}/notification-preferences`
 - **Scopes & autorisatie:** `api.read` (`GET`), `api.write` (`POST`/`PUT`). Toegang wordt per record gecontroleerd op basis van je account, rollen en koppelingen met groepen, locaties, emmers en personen; beheerders (Administrators) hebben volledige toegang.
+- **A2UI:** MCP-toolresultaten kunnen naast `content` en `structuredContent` een A2UI 1.0-weergave bevatten in `_meta["org.a2ui/ui"]`. Catalogus: [domeincatalogus](https://mcp.verschoon.nl/a2ui/catalog/domain/v1.json) (Staging: https://mcp.verschoon-test.nl/a2ui/catalog/domain/v1.json). Gebruik `content` of `structuredContent` voor de gegevens.
 
 ## Endpoints
 
 | Methode | Route | MCP-tool | Parameters | Request-body | Beschrijving |
 |---|---|---|---|---|---|
-| `GET` | `/Pails/{pailId}/notification-preferences` | `get_pails_by_pail_id_notification_preferences` | `pailId` (path, verplicht) | - | Bekijken `GET /Pails/{pailId}/notification-preferences` geeft je voorkeuren voor een emmer terug. |
-| `PUT` | `/Pails/{pailId}/notification-preferences` | `put_pails_by_pail_id_notification_preferences` | `pailId` (path, verplicht) | `NotificationPreferenceUpdate[]` | Wijzigen met `PUT /Pails/{pailId}/notification-preferences` stel je in welke soorten meldingen je wilt ontvangen. Meldingen over features kun je alleen inschakelen als er een actieve licentie voor die feature is; anders wordt er niets opgeslagen en geeft de API 403 terug. |
-| `PUT` | `/Pails/{pailId}/notification-preferences/lid-change-action` | `put_pails_by_pail_id_notification_preferences_lid_change_action` | `pailId` (path, verplicht) | `LidChangeActionUpdate` (verplicht: `lidChangeAction`) | Dekselwijziging met `PUT /Pails/{pailId}/notification-preferences/lid-change-action` stel je in wat er moet gebeuren als het deksel verandert. |
+| `GET` | `/Pails/{pailId}/notification-preferences` | `pail_notification_preferences_get` | `pailId` (path, verplicht) | - | Bekijken `GET /Pails/{pailId}/notification-preferences` geeft je voorkeuren voor een emmer terug. |
+| `PUT` | `/Pails/{pailId}/notification-preferences` | `pail_notification_preferences_put` | `pailId` (path, verplicht) | `NotificationPreferenceUpdate[]` | Wijzigen met `PUT /Pails/{pailId}/notification-preferences` stel je in welke soorten meldingen je wilt ontvangen. Meldingen over features kun je alleen inschakelen als er een actieve licentie voor die feature is; anders wordt er niets opgeslagen en geeft de API 403 terug. |
+| `PUT` | `/Pails/{pailId}/notification-preferences/lid-change-action` | `pail_notification_preferences_put_lid_change_action` | `pailId` (path, verplicht) | `LidChangeActionUpdate` (verplicht: `lidChangeAction`) | Dekselwijziging met `PUT /Pails/{pailId}/notification-preferences/lid-change-action` stel je in wat er moet gebeuren als het deksel verandert. |
 
 ## Gebruik en veiligheidsregels
 

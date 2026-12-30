@@ -7,6 +7,8 @@ description: Guides an admin step by step through creating or migrating a Versch
 
 Guide the step-by-step creation or migration of a Verschoon user account (`User`) and link it to a `Person`, `UserGroups` & `PersonGroups`, and locations (`UserLocations` & `LocationGroups`) through the Verschoon MCP server. Reply in the user's language.
 
+- **Postcodes:** Dutch postcodes are stored in compact form, without a space and in upper case (for example `1234AB`). The API and MCP normalize postcodes and return them as stored. Show them to the user as `1234 AB`.
+
 ## Requirements and approach
 
 - **Admin rights required:** you must already be authorized as Administrator on the environment of the active Verschoon MCP server.
@@ -19,13 +21,13 @@ Guide the step-by-step creation or migration of a Verschoon user account (`User`
 
 ## Step 1 — Collect the `User` (account) details (card)
 
-Exact OpenAPI fields for `POST /Users` (`post_users`) and `PUT /Users/{id}` (`put_users_by_id`):
+Exact OpenAPI fields for `POST /Users` (`users_create`) and `PUT /Users/{id}` (`users_update`):
 
 1. **Identity (card, if not provided yet):**
    - Show a stepped card (free-text input) for the missing basic fields:
      - **`email`** (required when creating; offer recognized suggestions or an example/existing account plus free-text input),
      - **Name (`firstName`, optional `middleName`, required `lastName`):** if the user gives one full name, split it automatically into `firstName`, `middleName` (Dutch name prefix such as "van" or "de", max 16 characters) and `lastName`, and let the split be confirmed on the card if needed. *(For the templates below: `FamilyName` = `middleName` + `lastName`, or just `lastName`.)*
-2. **Read-only check:** as soon as `email` or the name is known, check via `GET /Users/Search/{query}` (`get_users_search_by_query`, `includeDeleted: true`) whether the account already exists.
+2. **Read-only check:** as soon as `email` or the name is known, check via `GET /Users/Search/{query}` (`users_search`, `includeDeleted: true`) whether the account already exists.
    - If it exists, first show a card with the match(es) to choose between *Use/update existing account* (`PUT /Users/{id}`) and *Create new account* (`POST /Users`).
 3. **Other `User` fields (stepped card for every field not provided yet):**
    - **`emailConfirmed`:** `Yes, confirmed directly (no email)` / `No, send confirmation email`
@@ -42,9 +44,9 @@ Exact OpenAPI fields for `POST /Users` (`post_users`) and `PUT /Users/{id}` (`pu
 
 ## Step 2 — Determine the `Person` link (card)
 
-1. **Read-only search:** find existing persons via `GET /Persons/{id}` (`get_persons_by_id`), `GET /Persons/Search/{query}` (`get_persons_search_by_query`, e.g. by first or last name) and/or `GET /Persons/ByUser/{userId}` (`get_persons_by_user_by_user_id`).
+1. **Read-only search:** find existing persons via `GET /Persons/{id}` (`persons_get`), `GET /Persons/Search/{query}` (`persons_search`, e.g. by first or last name) and/or `GET /Persons/ByUser/{userId}` (`persons_get_by_user`).
 2. **Choice card (`Person`):** show all matches (name + ID) as options, plus **`Create new Person`** (free-text input to search by another name/ID).
-3. **On `Create new Person` (`POST /Persons`, `post_persons`) — stepped card:**
+3. **On `Create new Person` (`POST /Persons`, `persons_create`) — stepped card:**
    - **`name`** (required): choices `"{firstName} {middleName} {lastName}"`, `"{firstName}"`, with free-text input.
    - **`gender`** (required in OpenAPI): `Female` / `Male` / `NotSet`.
    - **`birthDay`** (`date-time`, required in OpenAPI): offer a known date or an example option with free-text input (format `YYYY-MM-DD`).
@@ -56,11 +58,11 @@ The chosen or newly created `Person` is linked via `personId` on `POST /Users` o
 
 ## Step 3 — Determine the `UserGroups` & `PersonGroups` links and rights (card)
 
-1. **Read-only search:** find existing groups via `GET /Groups/{id}` (`get_groups_by_id`) or `GET /Groups/Search/{query}` (`get_groups_search_by_query`, e.g. by `FamilyName` or a given name).
+1. **Read-only search:** find existing groups via `GET /Groups/{id}` (`groups_get`) or `GET /Groups/Search/{query}` (`groups_search`, e.g. by `FamilyName` or a given name).
 2. **Choice card (Group):**
    - Show found groups (name + ID) as options, plus **`Create new group`** (free-text input to search by another name/ID).
-   - For an existing group, inspect read-only `GET /Groups/{id}/users` (`get_groups_by_id_users`) and `GET /Groups/{id}/persons` (`get_groups_by_id_persons`).
-3. **On `Create new group` (`POST /Groups`, `post_groups`) — stepped card:**
+   - For an existing group, inspect read-only `GET /Groups/{id}/users` (`groups_get_users`) and `GET /Groups/{id}/persons` (`groups_get_persons`).
+3. **On `Create new group` (`POST /Groups`, `groups_create`) — stepped card:**
    - **`name`** (required): choice `"Fam. {FamilyName}"` (Dutch for "Family {FamilyName}") with free-text input.
    - **`type`** (optional): `Personal` (recommended) / `Business` / `NotSet`.
 4. **Rights card (`UserGroups` & `PersonGroups`):**
@@ -72,11 +74,11 @@ The chosen or newly created `Person` is linked via `personId` on `POST /Users` o
 
 ## Step 4 — Determine the location links (`UserLocations` & `LocationGroups`) and rights (card)
 
-1. **Read-only search:** find existing locations via `GET /Locations/{id}` (`get_locations_by_id`), `GET /Locations/ByZipCode` (`get_locations_by_zip_code` with `zipCode`, `number` and optional `addition`), `GET /Locations/Search/{query}` (`get_locations_search_by_query`) and optionally `GET /Groups/{id}/locations` (`get_groups_by_id_locations`).
+1. **Read-only search:** find existing locations via `GET /Locations/{id}` (`locations_get`), `GET /Locations/ByZipCode` (`locations_by_zip_code` with `zipCode`, `number` and optional `addition`), `GET /Locations/Search/{query}` (`locations_search`) and optionally `GET /Groups/{id}/locations` (`groups_get_locations`).
 2. **Choice card (Location):**
    - Show found locations (name + address + ID) as options, plus **`Create new location`** and **`Do not link a location (skip)`** (free-text input to search by zip code/house number, name or ID).
-   - For an existing location, inspect read-only `GET /Locations/{id}/users` (`get_locations_by_id_users`).
-3. **On `Create new location` (`POST /Locations`, `post_locations`) — stepped card:**
+   - For an existing location, inspect read-only `GET /Locations/{id}/users` (`locations_get_users`).
+3. **On `Create new location` (`POST /Locations`, `locations_create`) — stepped card:**
    - Address fields (required: **`addressStreet`**, **`addressNumber`**, **`zipCode`** [min 6 characters], **`city`**; optional **`addressAddition`** — look them up first via `GET /Locations/ByZipCode` where possible).
    - **`name`** (required): choices `"Huis van Fam. {FamilyName}"` (Dutch for "Home of the {FamilyName} family"), `"{addressStreet} {addressNumber}{addressAddition}, {city}"`, with free-text input.
    - **`type`** (optional): `Family` (recommended) / `Private` / `Care` / `Business`.
@@ -106,10 +108,10 @@ Before performing any write action:
 ## Step 6 — Execute (only after confirmation)
 
 Execute the approved steps in order:
-1. Create the `Person` if needed via `POST /Persons` (`post_persons`).
-2. Create the `User` via `POST /Users` (`post_users`, with `personId`) or update the existing account via `PUT /Users/{id}` (`put_users_by_id`).
-3. Create the group if needed via `POST /Groups` (`post_groups`), link the `User` via `PUT /Groups/{id}/users/{userId}` (`put_groups_by_id_users_by_user_id`) and link missing persons via `PUT /Groups/{id}/persons/{personId}` (`put_groups_by_id_persons_by_person_id`); also update or upgrade the approved existing `PersonGroups` links via the same `PUT /Groups/{id}/persons/{personId}` (e.g. to `All (owner)`).
-4. Create the location if needed via `POST /Locations` (`post_locations`), link the `User` via `PUT /Locations/{id}/users/{userId}` (`put_locations_by_id_users_by_user_id`) and, if requested, link the group via `PUT /Groups/{id}/locations/{locationId}` (`put_groups_by_id_locations_by_location_id`).
+1. Create the `Person` if needed via `POST /Persons` (`persons_create`).
+2. Create the `User` via `POST /Users` (`users_create`, with `personId`) or update the existing account via `PUT /Users/{id}` (`users_update`).
+3. Create the group if needed via `POST /Groups` (`groups_create`), link the `User` via `PUT /Groups/{id}/users/{userId}` (`groups_put_user`) and link missing persons via `PUT /Groups/{id}/persons/{personId}` (`groups_put_person`); also update or upgrade the approved existing `PersonGroups` links via the same `PUT /Groups/{id}/persons/{personId}` (e.g. to `All (owner)`).
+4. Create the location if needed via `POST /Locations` (`locations_create`), link the `User` via `PUT /Locations/{id}/users/{userId}` (`locations_put_user`) and, if requested, link the group via `PUT /Groups/{id}/locations/{locationId}` (`groups_put_location`).
 
 ---
 

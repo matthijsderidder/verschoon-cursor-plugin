@@ -10,16 +10,17 @@ Send a command to multiple smart pails at once (by pail list, location, group, o
 - **Controller:** `PailBroadcastsController`
 - **Base route:** `/PailBroadcasts`
 - **Scopes & authorization:** `api.read` (`GET`), `api.write` (`POST`/`PUT`), `api.commands`. Access is checked per record based on your account, roles, and links to groups, locations, pails, and people; Administrators have full access.
+- **A2UI:** MCP tool results may include an A2UI 1.0 representation in `_meta["org.a2ui/ui"]`, in addition to `content` and `structuredContent`. Catalog: [domain catalog](https://mcp.verschoon.nl/a2ui/catalog/domain/v1.json) (Staging: https://mcp.verschoon-test.nl/a2ui/catalog/domain/v1.json). Use `content` or `structuredContent` for the data.
 
 ## Endpoints
 
 | Method | Route | MCP Tool | Parameters | Request Body | Summary |
 |---|---|---|---|---|---|
-| `POST` | `/PailBroadcasts/things` | `post_pail_broadcasts_things` | - | `PailBroadcastRequest` | Sends a command to the given pails. Pails the caller may not send commands to are skipped. |
-| `POST` | `/PailBroadcasts/locations/{locationId}` | `post_pail_broadcasts_locations_by_location_id` | `locationId` (path, required) | `PailBroadcastRequest` | Sends a command to all registered pails of a location. Pails the caller may not send commands to are skipped. |
-| `POST` | `/PailBroadcasts/groups/{groupId}` | `post_pail_broadcasts_groups_by_group_id` | `groupId` (path, required) | `PailBroadcastRequest` | Sends a command to all registered pails of the locations of a group. Pails the caller may not send commands to are skipped. |
-| `POST` | `/PailBroadcasts/all` | `post_pail_broadcasts_all` | - | `PailBroadcastRequest` | Sends a command to all registered pails. Administrators only. |
-| `GET` | `/PailBroadcasts/{broadcastId}` | `get_pail_broadcasts_by_broadcast_id` | `broadcastId` (path, required) | - | The status per pail of a broadcast. Only the creator of the broadcast and administrators see the rows. |
+| `POST` | `/PailBroadcasts/things` | `pail_broadcasts_post_things` | - | `PailBroadcastRequest` | Sends a command to the given pails. Pails the caller may not send commands to are skipped. |
+| `POST` | `/PailBroadcasts/locations/{locationId}` | `pail_broadcasts_post_location` | `locationId` (path, required) | `PailBroadcastRequest` | Sends a command to all registered pails of a location. Pails the caller may not send commands to are skipped. |
+| `POST` | `/PailBroadcasts/groups/{groupId}` | `pail_broadcasts_post_group` | `groupId` (path, required) | `PailBroadcastRequest` | Sends a command to all registered pails of the locations of a group. Pails the caller may not send commands to are skipped. |
+| `POST` | `/PailBroadcasts/all` | `pail_broadcasts_post_all` | - | `PailBroadcastRequest` | Sends a command to all registered pails. Administrators only. |
+| `GET` | `/PailBroadcasts/{broadcastId}` | `pail_broadcasts_get` | `broadcastId` (path, required) | - | The status per pail of a broadcast. Only the creator of the broadcast and administrators see the rows. |
 
 ## Usage and safety rules
 
